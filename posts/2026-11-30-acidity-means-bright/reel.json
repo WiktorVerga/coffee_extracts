@@ -1,0 +1,8 @@
+{ "scenes": [
+ { "say": "Acidity in coffee is not a flaw. Most people hear acid and think sour, but sour is a different thing." },
+ { "say": "In coffee tasting, acidity is the lively snap of fresh fruit that makes a cup taste awake. That is why tasters call it bright, and save sour for the unpleasant kind." },
+ { "title": "Bright or sour.", "say": "A bright cup tastes juicy, because sweetness balances the acidity. A sour cup feels sharp and thin, which usually points to a brewing problem." },
+ { "say": "It starts in the fruit, because coffee is the seed of a fruit. Citric acid reads like citrus, and malic like green apple. Roasting breaks them down, so light roasts usually taste brighter." },
+ { "title": "The tip.", "say": "Sourness often means the water pulled out too little from the grounds. So before you blame the beans, try a slightly finer grind." },
+ { "say": "Bright is a compliment, and sour is a fix. Save this for your next bag." }
+] }

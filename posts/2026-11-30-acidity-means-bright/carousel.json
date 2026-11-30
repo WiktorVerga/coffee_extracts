@@ -1,0 +1,12 @@
+{
+  "variant": "B",
+  "series": "One word",
+  "slides": [
+    { "type": "cover", "kicker": "One word", "title": "Acidity is not a flaw in your coffee", "subtitle": "Tasters call it brightness. Sour is a different thing, and easy to spot." },
+    { "type": "text", "title": "Bright, not sour", "body": "In coffee tasting, acidity is a quality, not a defect. It is the lively snap of fresh fruit that makes a cup taste awake. Tasters call good acidity bright or lively, and save sour for the unpleasant kind.", "highlight": "Bright is good acidity. Sour is the flaw." },
+    { "type": "compare", "title": "Bright or sour?", "left": { "label": "Bright", "points": ["Juicy, like fresh fruit", "Balanced by sweetness", "Clean, lively finish"] }, "right": { "label": "Sour", "points": ["Sharp, thin, hollow", "Little sweetness behind it", "Often a brewing problem"] } },
+    { "type": "text", "title": "It starts in the fruit", "body": "Coffee is the seed of a fruit, and it carries fruit acids like citric and malic. Roasting breaks them down, so light roasts usually taste brighter and darker roasts rounder.", "highlight": "Citric reads like citrus. Malic, like green apple." },
+    { "type": "tip", "label": "The tip", "body": "Sourness often means the water pulled out too little from the grounds. Before blaming the beans, try a slightly finer grind and taste again." },
+    { "type": "closing", "title": "Bright is a compliment. Sour is a fix.", "body": "Acidity is the lively fruit note in good coffee. Sourness is usually a brewing problem you can correct.", "cta": "Save it for your next bag" }
+  ]
+}
