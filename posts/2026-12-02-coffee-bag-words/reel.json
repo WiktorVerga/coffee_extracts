@@ -1,0 +1,7 @@
+{ "scenes": [
+  { "say": "Three words decode any coffee bag." },
+  { "title": "Word one: flavor.", "say": "Blueberry is a comparison. Nobody added it. Bright means fresh-fruit acidity." },
+  { "title": "Word two: body.", "say": "Syrupy and creamy feel heavy. Silky and tea-like feel light." },
+  { "title": "Word three: process.", "say": "Washed beans lose the fruit first. They taste cleaner. Natural beans dry inside it. They taste fruitier." },
+  { "say": "Flavor, body, process. Read all three. Save this for your next bag." }
+] }

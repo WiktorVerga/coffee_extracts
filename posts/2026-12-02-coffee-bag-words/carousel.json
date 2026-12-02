@@ -1,0 +1,11 @@
+{
+  "variant": "A",
+  "series": "How-to",
+  "slides": [
+    { "type": "cover", "kicker": "How-to", "title": "Read any coffee bag in three words", "subtitle": "Flavor, body, process. The last one shapes the first two." },
+    { "type": "text", "title": "Blueberry? Nobody added it", "body": "Tasting notes like blueberry, citrus or chocolate are comparisons. They name flavors the beans remind tasters of, not anything sprayed on. Words like bright or juicy point to lively acidity, the fresh-fruit kind.", "highlight": "A tasting note is a comparison, not an ingredient." },
+    { "type": "compare", "title": "Body: how heavy it feels", "left": { "label": "Full body", "points": ["Heavy, coats your tongue", "Words: syrupy, creamy, velvety"] }, "right": { "label": "Light body", "points": ["Thin and delicate, close to tea", "Words: silky, tea-like, delicate"] } },
+    { "type": "compare", "title": "Process: fruit off or on?", "left": { "label": "Washed", "points": ["Fruit removed before drying", "Cleaner and brighter", "Usually a lighter body"] }, "right": { "label": "Natural", "points": ["Dried whole inside the fruit", "Fruitier and sweeter", "Usually a fuller body"] } },
+    { "type": "closing", "title": "Flavor, body, process: one clear picture", "body": "Notes tell you the flavor, body the weight, process the style. Read all three before you buy.", "cta": "Save it for your next bag" }
+  ]
+}
