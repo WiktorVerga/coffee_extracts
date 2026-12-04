@@ -1,0 +1,8 @@
+{ "scenes": [
+ { "say": "In Italy, ask for a coffee and you get an espresso. One added word changes the cup." },
+ { "say": "At most Italian bars, caf-feh on its own means a plain espresso, so you never need to say espresso. It is the everyday order, often drunk standing at the counter." },
+ { "title": "Add one word.", "say": "For anything else, keep caf-feh and add a word. A loon-go runs more water through the grounds. A mak-kee-ah-toh gets a spot of milk. An americano gets hot water on top." },
+ { "say": "So the same word means two cups. In the US, a coffee is usually drip coffee in a large mug. In Italy, it is a single espresso in a small cup." },
+ { "title": "The tip.", "say": "For a bigger cup, ask for a caf-feh americano in full. It is espresso with hot water, so do not expect the drip coffee from home." },
+ { "say": "Caf-feh alone means espresso, and one extra word changes the cup. Send this to a friend flying to Italy." }
+] }

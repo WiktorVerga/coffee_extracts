@@ -1,0 +1,12 @@
+{
+  "variant": "B",
+  "series": "One word",
+  "slides": [
+    { "type": "cover", "kicker": "One word", "title": "In Italy, a coffee is an espresso", "subtitle": "Say un caffè and you get espresso. For anything else, add one word." },
+    { "type": "text", "title": "Caffè means espresso", "body": "At most Italian bars, caffè on its own means a plain espresso. You don't need to say espresso. Un caffè is the everyday order, often drunk standing at the counter, al banco.", "highlight": "Un caffè = one espresso." },
+    { "type": "steps", "title": "Want something else? Add a word", "steps": ["Caffè lungo: more water runs through the grounds", "Caffè macchiato: espresso marked with a spot of milk", "Caffè americano: espresso topped up with hot water"] },
+    { "type": "compare", "title": "Same word, two cups", "left": { "label": "A coffee in the US", "points": ["Usually drip or filter coffee", "Served in a large mug"] }, "right": { "label": "Un caffè in Italy", "points": ["A single espresso", "Served in a small cup", "Often drunk at the counter"] } },
+    { "type": "tip", "label": "At the bar", "body": "Want a bigger cup? Ask for a caffè americano, said in full. Expect espresso with hot water, not the drip coffee you know from home." },
+    { "type": "closing", "title": "Un caffè is espresso. Add a word.", "body": "In Italy, caffè alone means espresso. Lungo, macchiato or americano changes the cup.", "cta": "Send this to an Italy traveler" }
+  ]
+}
