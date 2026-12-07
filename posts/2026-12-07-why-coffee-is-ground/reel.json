@@ -1,0 +1,8 @@
+{ "scenes": [
+  { "say": "Water can't brew a whole bean." },
+  { "say": "Water only reaches the surface. Grinding opens the inside." },
+  { "say": "Fine grind gives flavor fast. That's espresso. Coarse gives it slowly. That's French press." },
+  { "say": "Finer isn't always better. Too fine turns bitter. Too coarse tastes sour." },
+  { "title": "The tip.", "say": "Grind right before you brew. Ground coffee loses aroma fast." },
+  { "say": "Match the grind to the brew. Save this for your next bag." }
+] }

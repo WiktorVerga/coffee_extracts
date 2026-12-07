@@ -1,0 +1,12 @@
+{
+  "variant": "A",
+  "series": "Inside the cup",
+  "slides": [
+    { "type": "cover", "kicker": "Inside the cup", "title": "Why water can't brew a whole bean", "subtitle": "It's all about surface. And it decides how fine you should grind." },
+    { "type": "text", "title": "Water only works on the outside", "body": "Brewing is water pulling flavor out of coffee. But water can only reach what it touches. In a whole bean, almost all the flavor sits inside, out of reach.", "highlight": "Grinding opens the inside of the bean to the water." },
+    { "type": "compare", "title": "Fine grind vs coarse grind", "left": { "label": "Fine", "points": ["More surface for the water", "Flavor comes out fast", "Fits short brews, like espresso"] }, "right": { "label": "Coarse", "points": ["Less surface for the water", "Flavor comes out slowly", "Fits long brews, like French press"] } },
+    { "type": "myth", "myth": "Finer is always better, because it gets more flavor out.", "verdict": "false", "truth": "Too fine for your method, and water pulls out too much: the coffee turns bitter. Too coarse, and it pulls too little: the coffee tastes sour or weak." },
+    { "type": "tip", "label": "The tip", "body": "Grind right before you brew. The same surface that helps water also exposes the coffee to air, so ground coffee loses its aroma much faster than whole beans." },
+    { "type": "closing", "title": "Fine or coarse: match the brew", "body": "Water extracts from the surface. Your grinder decides how much surface it gets.", "cta": "Save it for your next brew" }
+  ]
+}
