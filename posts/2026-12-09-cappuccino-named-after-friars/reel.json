@@ -1,0 +1,7 @@
+{ "scenes": [
+ { "say": "Your cappuccino is named after a robe, not a recipe. By the end, you will know whose robe it was." },
+ { "say": "The name comes from the Capuchin friars, a Catholic religious order. Their robes are brown, close to espresso mixed with milk, which is why the drink took their name. In Italian, a Capuchin friar is also a cappuccino." },
+ { "title": "Named for a hood.", "say": "The friars got their own name from kah-poo-choh, the Italian word for hood, because their robe has a long, pointed one. So the word travels from a hood, to a friar, to your cup." },
+ { "say": "Side by side, the link is easy to see. The friar's robe is brown cloth with a long, pointed hood. A cappuccino is espresso with steamed and frothed milk, so it turns a similar light brown." },
+ { "say": "A cappuccino is named after the Capuchin friars and the brown of their robes. Save this for the next time you order one." }
+] }
