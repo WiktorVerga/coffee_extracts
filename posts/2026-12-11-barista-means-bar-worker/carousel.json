@@ -1,0 +1,11 @@
+{
+  "variant": "B",
+  "series": "One word",
+  "slides": [
+    { "type": "cover", "kicker": "One word", "title": "In Italy, a barista doesn't only make coffee", "subtitle": "What the word means at an Italian bar, and why it's bigger there." },
+    { "type": "text", "title": "Barista: the one behind the bar", "body": "In Italian, barista simply means the person who works behind the counter of a bar. The word is bar plus -ista, the Italian ending for a job, as in artista, artist.", "highlight": "Barista = bar + -ista: the bar worker." },
+    { "type": "steps", "title": "So what does a barista do?", "steps": ["Makes espresso and the other hot drinks", "Pours cold drinks, with or without alcohol", "Serves snacks across the same counter"] },
+    { "type": "compare", "title": "Same word, two jobs", "left": { "label": "Barista in the US", "points": ["Works at a coffee shop", "Makes and serves espresso drinks"] }, "right": { "label": "Barista in Italy", "points": ["Works behind a bar counter", "Makes coffee and hot drinks", "Pours drinks, alcohol included", "Serves snacks too"] } },
+    { "type": "closing", "title": "In Italy, barista means bar worker", "body": "Same word, wider job: coffee, cold drinks, alcohol and snacks, all from one counter.", "cta": "Save this for your Italy trip" }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "duration": 57.33,
+  "size_mb": 15.08,
+  "voice": "af_heart",
+  "voice_speed": 1.0,
+  "music": {
+    "file": "Satie - Gymnopédie No1.mp3",
+    "start": 5,
+    "gain_db": -6
+  },
+  "scenes": [
+    {
+      "start": 0.0,
+      "dur": 7.759,
+      "first": 0.0,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 0.12,
+      "voice_dur": 7.189
+    },
+    {
+      "start": 7.759,
+      "dur": 12.41,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 7.879,
+      "voice_dur": 11.84
+    },
+    {
+      "start": 20.169,
+      "dur": 13.73,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 4,
+      "voice_start": 20.289,
+      "voice_dur": 13.16
+    },
+    {
+      "start": 33.899,
+      "dur": 13.327,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 34.019,
+      "voice_dur": 12.757
+    },
+    {
+      "start": 47.227,
+      "dur": 10.096,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 47.347,
+      "voice_dur": 8.576
+    }
+  ],
+  "hyperframes": "0.8.137",
+  "variant": "B"
+}
