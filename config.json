@@ -46,13 +46,13 @@
     "sfx_level_db": -14
   },
   "ab_test": {
-    "enabled": true,
+    "enabled": false,
     "started_on": "2026-10-29",
     "variants": {
       "A": "base",
       "B": "variant-b"
     },
-    "default": "A",
+    "default": "B",
     "measure_after_days": 7
   }
 }

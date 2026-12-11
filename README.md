@@ -22,7 +22,7 @@ Cost: nothing beyond the Claude Pro subscription. Each run uses part of the plan
 | `guide/style-guide.md` | Voice, fact rules, carousel structure. **The most important file: edit it as much as you like.** |
 | `template/carousel.html` | The design. Open it in a browser to preview; colors and sizes are variables at the top of the file. |
 | `variant-b/` | Variant B of the A/B test ("Film"), all in one folder: carousel and reel templates, fonts, reel settings and rules. See `variant-b/README.md`. |
-| `scripts/ab.py`, `scripts/ab_report.py`, `ab/` | A/B test: which variant each post gets (alternating), and the insights report in `ab/report.md`. See below. |
+| `scripts/ab.py`, `scripts/ab_report.py`, `ab/` | A/B test (closed on 2026-12-11, B won: every new post uses B): which variant each post gets, and the insights report in `ab/report.md`. See below. |
 | `template/fonts/` | Archivo Black (titles) and Archivo Narrow (body text), OFL license, free for commercial use too. |
 | `posts/example-moka/` | A complete example carousel: JSON, caption and images. |
 | `scripts/render.py` | Turns `carousel.json` into 1080×1350 JPEG images. |

@@ -27,14 +27,15 @@ Every routine run follows the procedure below **exactly** and produces **at most
 
 Full example of a valid post: `posts/example-moka/`.
 
-## A/B test of the templates
+## Template variant (the A/B test is over: B won)
 
-Two variants are being compared. **A** is the original project (`template/carousel.html`, `template/reel/`, reel rules in `REEL-ANIMATED.md`). **B** lives entirely in `variant-b/`: its own carousel and reel templates, and its own reel rules (`variant-b/REEL-B.md`: a reel of up to 60 seconds with fuller, explanatory narration). The carousel content is the same for both: same data, same slide types, same word limits. A post's reel always uses the same variant as its carousel.
-- `scripts/ab.py assign` gives each new post its variant (alternating, self-balancing) and writes it into `carousel.json` as `"variant"`. **Never choose, change or remove the variant yourself**, and never pick a variant because it "fits" a topic: that would break the test.
+The A/B test ran from 2026-10-29 to 2026-12-11 and **B ("Film") won**: it is now the only template for new posts. **A** is the original project (`template/carousel.html`, `template/reel/`, reel rules in `REEL-ANIMATED.md`) and is no longer used for new posts; its files stay because older posts point to them. **B** lives entirely in `variant-b/`: its own carousel and reel templates, and its own reel rules (`variant-b/REEL-B.md`: a reel of up to 60 seconds with fuller, explanatory narration). A post's reel always uses the same variant as its carousel.
+- `config.json` → `ab_test` has `"enabled": false` and `"default": "B"`, so `scripts/ab.py assign` gives **every new post B** and writes it into `carousel.json` as `"variant"`. Still run it at step 3.4. **Never choose, change or remove the variant yourself.**
+- A post that already has a variant keeps it (a rewritten or retried post): an old A post that is retried stays A.
 - `scripts/render.py` and `scripts/reel_animated/build_reel.py` read the variant and load its files and settings; `scripts/log.py` copies it into `log.json`.
-- `python3 scripts/ab.py rules posts/<folder>` prints the reel rules file of the post (`REEL-ANIMATED.md` for A, `variant-b/REEL-B.md` for B).
-- `scripts/ab_report.py` (step 7c) reads the insights of the published posts and writes `ab/report.md`.
-- Content rules don't depend on the variant: write the carousel exactly as you would for A. If a slide doesn't fit, shorten the text (step 4), never touch either template.
+- `python3 scripts/ab.py rules posts/<folder>` prints the reel rules file of the post (`variant-b/REEL-B.md` for B, `REEL-ANIMATED.md` for an old A post).
+- `scripts/ab_report.py` (step 7c) keeps reading the insights of the published posts and writes `ab/report.md`: from now on it only adds B posts.
+- Content rules don't depend on the variant. If a slide doesn't fit, shorten the text (step 4), never touch the template.
 
 ## The ideas sheet is in Italian
 
