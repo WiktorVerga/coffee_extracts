@@ -13,7 +13,18 @@
 
 ## 2. Audience
 
-English speakers, mostly in the US, who make coffee every day and want to make it better at home. Curious, not experts: every post should teach them something new, a fun fact they can try in their own kitchen. They mostly use a moka pot or a home espresso machine, and many are curious about Italy. They read on their phone, quickly: every slide must make sense in 3 seconds.
+Every post is written for two readers at once.
+
+**First reader: people outside Italy.** English speakers, mostly in the US, who drink coffee every day and are curious about Italy. Curious, not experts: every post teaches them something new about Italian coffee culture, such as what an Italian word really means, how a habit works at an Italian bar, or why Italians do something the way they do. Start from what they probably believe (the meaning the word or habit has back home) and show what it means in Italy. Many make coffee at home with a moka pot or a home espresso machine, so a practical tip they can try in their own kitchen is welcome when it fits the topic.
+
+**Second reader: Italians.** The same post must ring true to an Italian. An Italian should read it and think "finally, someone explains what this really means", then share it with friends abroad or repost it. So:
+- describe the habit the way Italians actually live it, with the small details an Italian recognizes (the receipt on the counter, the bar below home, the barista who knows your order), never the tourist version
+- never exaggerate a habit into a rule ("Italians never…"): Italians would correct it in the comments (see also section 4, rule 4)
+- name regional habits as regional (Naples, Trieste, the North), never as all of Italy
+
+The text stays in US English: it is written for the first reader. When the sheet's notes describe the two readers (*Chi non è italiano pensa*, *Cosa impara*, *Perché un italiano lo condivide*), use them as the brief.
+
+Both read on their phone, quickly: every slide must make sense in 3 seconds.
 
 ## 3. Voice
 
@@ -107,6 +118,7 @@ Total length: about 900 characters max.
 ## 8. Final check before publishing
 
 - [ ] The cover promises something specific and the carousel delivers it
+- [ ] A reader outside Italy learns something new, and an Italian would recognize it as true and want to share it (section 2)
 - [ ] One idea per slide, no cut-off or tiny text
 - [ ] No invented facts, no health claims, no brands, no stereotypes
 - [ ] Every figure or fact has its source in the caption's "Sources" line
