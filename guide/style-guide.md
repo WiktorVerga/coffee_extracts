@@ -7,8 +7,8 @@
 
 ## 1. What the page is
 
-- **What it is:** an English-language page that explains Italian coffee to people outside Italy, focused on two home methods: the **moka pot** and **home espresso**. Italian bar habits and coffee words come in as context. One idea per carousel, explained well.
-- **Promise:** understand the coffee you drink every day, without the snobbery and without the clichés, with simple steps you can follow to make better coffee at home.
+- **What it is:** an English-language page that explains **Italian coffee culture** to people outside Italy: what Italian coffee words really mean, how Italian bars work, and the habits and regional traditions behind the cup. This is the main topic, and most posts belong to it. Home coffee (the **moka pot** and **home espresso**) stays as a secondary topic, for practical posts and for tips that fit a cultural post. One idea per carousel, explained well.
+- **Promise:** understand Italian coffee the way Italians live it, without the snobbery and without the clichés: what the words mean, why Italians do what they do, and what to expect at an Italian bar.
 - **What it is NOT:** product reviews, sponsorships, news, health advice, or a "you're doing it wrong" page.
 
 ## 2. Audience
