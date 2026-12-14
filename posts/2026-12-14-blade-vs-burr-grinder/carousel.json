@@ -1,0 +1,57 @@
+{
+  "variant": "B",
+  "series": "Side by side",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Side by side",
+      "title": "Same beans, two grinders, two different cups",
+      "subtitle": "One chops, one crushes. Only one gives you grounds of a similar size."
+    },
+    {
+      "type": "text",
+      "title": "Uneven grounds, uneven cup",
+      "body": "Water pulls flavor out of tiny bits fast and out of big chunks slowly. In a mixed batch, the dust turns bitter while the chunks stay sour, and you taste both.",
+      "highlight": "Bitter and sour in one cup often means an uneven grind."
+    },
+    {
+      "type": "compare",
+      "title": "Blade vs burr",
+      "left": {
+        "label": "Blade",
+        "points": [
+          "Chops with a spinning blade",
+          "Size depends on how long",
+          "Powder and chunks together",
+          "Usually costs less"
+        ]
+      },
+      "right": {
+        "label": "Burr",
+        "points": [
+          "Crushes between two burrs",
+          "Size set by a dial",
+          "Grounds of similar size",
+          "Repeats the same setting"
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "title": "Why espresso needs burrs",
+      "body": "For espresso, the grind has to be fine and even, because water runs through the coffee fast and under pressure. A blade grinder can't get it fine and even enough.",
+      "highlight": "For a moka, the stovetop pot, a blade can work."
+    },
+    {
+      "type": "tip",
+      "label": "The tip",
+      "body": "Stuck with a blade grinder? Grind a small batch in short pulses and shake the grinder between them, lid held down. The pieces mix and come out more even."
+    },
+    {
+      "type": "closing",
+      "title": "Burrs grind even, blades grind uneven",
+      "body": "Even grounds extract at the same pace, so you avoid bitter and sour in one cup.",
+      "cta": "Save this before buying a grinder"
+    }
+  ]
+}

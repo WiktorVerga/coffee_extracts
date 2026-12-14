@@ -1,0 +1,69 @@
+{
+  "duration": 56.1,
+  "size_mb": 14.62,
+  "voice": "af_heart",
+  "voice_speed": 1.0,
+  "music": {
+    "file": "Chris Isaak - Wicked Game.mp3",
+    "start": 0,
+    "gain_db": -6
+  },
+  "scenes": [
+    {
+      "start": 0.0,
+      "dur": 6.415,
+      "first": 0.0,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 0.12,
+      "voice_dur": 5.845
+    },
+    {
+      "start": 6.415,
+      "dur": 8.89,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 6.535,
+      "voice_dur": 8.32
+    },
+    {
+      "start": 15.305,
+      "dur": 10.746,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 15.425,
+      "voice_dur": 10.176
+    },
+    {
+      "start": 26.051,
+      "dur": 11.066,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 26.171,
+      "voice_dur": 10.496
+    },
+    {
+      "start": 37.117,
+      "dur": 8.36,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 1,
+      "voice_start": 37.237,
+      "voice_dur": 7.79
+    },
+    {
+      "start": 45.477,
+      "dur": 10.608,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 45.597,
+      "voice_dur": 9.088
+    }
+  ],
+  "hyperframes": "0.8.137",
+  "variant": "B"
+}

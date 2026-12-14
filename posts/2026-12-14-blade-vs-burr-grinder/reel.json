@@ -1,0 +1,8 @@
+{ "scenes": [
+ { "say": "Same beans, two grinders, and two different cups of coffee. The difference is the size of the pieces." },
+ { "say": "Water pulls flavor from tiny bits fast and from big chunks slowly. So in a mixed batch, the dust turns bitter while the chunks stay sour." },
+ { "say": "A blade chops the beans, and the size depends only on how long it runs. A burr crushes them at a gap set by a dial, so the grounds come out similar every time." },
+ { "say": "Espresso needs a fine, even grind, because water runs through it fast and under pressure, and a blade can't get there. For a moh-ka, the stovetop pot, a blade can work." },
+ { "title": "The tip.", "say": "With a blade, grind a small batch in short pulses, and shake the grinder between them so the pieces come out more even." },
+ { "say": "Burrs grind evenly, and even grounds extract at the same pace, so you avoid bitter and sour in one cup. Save this before you buy a grinder." }
+] }
