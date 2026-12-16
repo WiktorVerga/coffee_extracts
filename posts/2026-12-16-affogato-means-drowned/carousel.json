@@ -1,0 +1,12 @@
+{
+  "variant": "B",
+  "series": "One word",
+  "slides": [
+    { "type": "cover", "kicker": "One word", "title": "Affogato literally means drowned", "subtitle": "So what gets drowned in your cup, and in what?" },
+    { "type": "text", "title": "Affogato: drowned", "body": "Affogato comes from affogare, the Italian verb for to drown. The full name of the dessert is affogato al caffè: drowned in coffee.", "highlight": "Affogato = drowned." },
+    { "type": "steps", "title": "So what gets drowned?", "steps": ["A scoop of gelato, usually vanilla or fior di latte (plain milk)", "A shot of hot espresso poured over it", "Eat it with a spoon before it all melts"] },
+    { "type": "compare", "title": "Drowned vs just topped", "left": { "label": "Affogato", "points": ["Gelato goes in first", "Hot espresso poured on top", "A dessert, eaten by spoon"] }, "right": { "label": "Coffee with cream", "points": ["Coffee goes in first", "Cream floats on top", "A drink, sipped from the cup"] } },
+    { "type": "text", "title": "Coffee isn't the only drowner", "body": "In Italian, affogato works for gelato drowned in other liquids too, like whisky or vin santo, a sweet dessert wine. With espresso, it's affogato al caffè.", "highlight": "The word names the drowning, not the coffee." },
+    { "type": "closing", "title": "Affogato means drowned, in espresso", "body": "Gelato goes in first, hot espresso drowns it, and you eat it with a spoon.", "cta": "Save this for your Italy trip" }
+  ]
+}

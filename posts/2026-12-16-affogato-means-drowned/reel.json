@@ -1,0 +1,8 @@
+{ "scenes": [
+ { "say": "This Italian dessert is named drowned, and the name tells you the recipe." },
+ { "say": "Af-foh-gah-toh comes from af-foh-gah-reh, the Italian verb for to drown. The full name is af-foh-gah-toh al caf-feh, which means drowned in coffee." },
+ { "title": "So what drowns?", "say": "A scoop of gelato goes in first, usually vanilla or fee-or dee laht-teh, a plain milk flavor. Hot espresso is poured over it, so you eat it with a spoon before it melts." },
+ { "say": "That order is the difference. With coffee and cream, the coffee goes in first and the cream floats on top, so you sip a drink. Here the gelato sits under the espresso, which makes it a dessert." },
+ { "say": "The word names the drowning, not the coffee. That's why Italian also uses it for gelato drowned in whisky, or in veen sahn-toh, a sweet dessert wine." },
+ { "say": "So af-foh-gah-toh means drowned, in espresso. Save this for your Italy trip." }
+] }
