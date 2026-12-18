@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Builds the animated reel of a post: same content and same look as the carousel,
-narrated, with sound effects and music, 9:16, 15 to 30 seconds, no dead air.
+narrated, with sound effects and music, 9:16, no dead air (length set by the variant).
 
 Usage:
     python3 scripts/reel_animated/build_reel.py posts/2026-10-05-bitter-espresso
@@ -16,6 +16,10 @@ Input (inside the post folder):
     carousel.json   the carousel (already written and checked)
     reel.json       the narration, one line per slide:  {"scenes": [{"say": "..."}, ...]}
                     optional "title" in a scene: a spoken title, followed by a title_pause
+                    optional "screen" in a scene (cover and closing slide only): on-screen
+                    text that replaces the slide's title/subtitle/body in the reel only
+                    optional "plan": the reel strategy (mechanism, tension, why), see
+                    guide/style-guide.md section 9; variant B requires it
 
 Output (inside the post folder):
     reel.mp4        the video (H.264 + AAC, 1080x1920, <= max_mb)
@@ -90,8 +94,20 @@ CFG = {
         "tip": ".label, .body",
         "closing": ".title, .body, .cta",
     },
+    # reel strategy (guide, section 9). Off for variant A; variant B turns them on in variant.json
+    "require_plan": False,           # reel.json must have "plan": mechanism, tension, why
+    "mechanisms": [],                # allowed values of plan.mechanism
+    "tensions": [],                  # allowed values of plan.tension
+    "require_screen_hook": False,    # scene 1 must have "screen": {"title": <hook on screen>}
+    "screen_hook_max_words": 0,
+    "require_screen_ending": False,  # last scene must have "screen": {"title": <ending on screen>}
+    "screen_ending_max_words": 0,
+    "hide_closing_cta": False,       # the closing slide's "cta" is never shown in the reel
+    "banned_phrases": [],            # direct CTAs and clichés refused in narration and screen text
     **CONFIG.get("reel_animated", {}),
 }
+# on-screen fields a scene may replace in the reel only (the carousel never changes)
+SCREEN_FIELDS = {"cover": ("title", "subtitle"), "closing": ("title", "body")}
 PROFILE = None   # the post's variant profile (scripts/ab.py), set in main()
 
 
@@ -206,6 +222,90 @@ def reveal_count(slide):
 
 
 # ── 1. load and validate ─────────────────────────────────────────────
+def norm(text):
+    """Lowercase, straight apostrophes, single spaces: for the banned-phrase check."""
+    t = str(text or "").lower().replace("\u2019", "'").replace("\u2018", "'")
+    return " " + re.sub(r"\s+", " ", t) + " "
+
+
+def check_strategy(reel, slides, scenes):
+    """The reel strategy of guide section 9 (variant B): plan, hook and ending on
+    screen, no direct call to action. Returns a list of error messages."""
+    errors = []
+    if CFG["require_plan"]:
+        plan = reel.get("plan") or {}
+        mech, tension = str(plan.get("mechanism", "")).strip(), str(plan.get("tension", "")).strip()
+        if mech not in CFG["mechanisms"]:
+            errors.append(f"reel.json -> plan.mechanism is \"{mech}\": use one of {CFG['mechanisms']}.")
+        if tension not in CFG["tensions"]:
+            errors.append(f"reel.json -> plan.tension is \"{tension}\": use one of {CFG['tensions']}.")
+        if len(str(plan.get("why", "")).split()) < 8:
+            errors.append("reel.json -> plan.why: say in one or two sentences why the hook and the ending "
+                          "should make the 25-44 target react without a direct call to action.")
+    texts = []
+    for i, sc in enumerate(scenes, 1):
+        texts.append((f"Scene {i}", f"{sc.get('title') or ''} {sc.get('say') or ''}"))
+        screen = sc.get("screen")
+        if screen is None:
+            continue
+        stype = slides[i - 1]["type"] if i <= len(slides) else "?"
+        allowed = SCREEN_FIELDS.get(stype, ())
+        if not isinstance(screen, dict):
+            errors.append(f"Scene {i}: 'screen' must be an object like {{\"title\": \"...\"}}.")
+            continue
+        for k, v in screen.items():
+            if k not in allowed:
+                errors.append(f"Scene {i}: 'screen.{k}' is not allowed on a '{stype}' slide "
+                              f"(allowed: {', '.join(allowed) or 'none, only the cover and the closing slide'}).")
+            elif k == "title" and not str(v).strip():
+                errors.append(f"Scene {i}: 'screen.title' can't be empty (leave it out to keep the slide's title).")
+            elif EMOJI.search(str(v)):
+                errors.append(f"Scene {i}: no emoji in 'screen.{k}'.")
+            texts.append((f"Scene {i} screen.{k}", v))
+    first = (scenes[0].get("screen") or {}) if scenes else {}
+    last = (scenes[-1].get("screen") or {}) if scenes else {}
+    if CFG["require_screen_hook"] and scenes:
+        hook = str(first.get("title", "")).strip() if isinstance(first, dict) else ""
+        if not hook:
+            errors.append("Scene 1: add \"screen\": {\"title\": \"...\"}, the hook written on screen "
+                          "(readable without audio, it replaces the cover title in the reel only).")
+        elif CFG["screen_hook_max_words"] and words(hook) > CFG["screen_hook_max_words"]:
+            errors.append(f"Scene 1: the on-screen hook \"{hook}\" has {words(hook)} words, "
+                          f"max {CFG['screen_hook_max_words']}.")
+    if CFG["require_screen_ending"] and scenes:
+        end = str(last.get("title", "")).strip() if isinstance(last, dict) else ""
+        if not end:
+            errors.append(f"Scene {len(scenes)}: add \"screen\": {{\"title\": \"...\"}}, the ending thought on screen "
+                          "(it replaces the closing title in the reel only).")
+        elif CFG["screen_ending_max_words"] and words(end) > CFG["screen_ending_max_words"]:
+            errors.append(f"Scene {len(scenes)}: the on-screen ending \"{end}\" has {words(end)} words, "
+                          f"max {CFG['screen_ending_max_words']}.")
+    for where, text in texts:
+        t = norm(text)
+        for p in CFG["banned_phrases"]:
+            ph = norm(p).strip()
+            if ph and re.search(r"(?<![a-z'])" + re.escape(ph) + r"(?![a-z])", t):
+                errors.append(f"{where}: \"{p}\" is not allowed in a reel (no direct call to action, "
+                              "no clichés: guide, section 9).")
+    return errors
+
+
+def reel_carousel(carousel, scenes):
+    """A copy of the carousel for the reel only: the on-screen overrides of reel.json
+    ("screen") applied, and the closing call to action removed when the variant says so."""
+    out = json.loads(json.dumps(carousel))
+    for s, sc in zip(out["slides"], scenes):
+        for k, v in (sc.get("screen") or {}).items():
+            if k in SCREEN_FIELDS.get(s["type"], ()):
+                if str(v).strip():
+                    s[k] = str(v).strip()
+                else:
+                    s.pop(k, None)
+        if CFG["hide_closing_cta"] and s["type"] == "closing":
+            s.pop("cta", None)
+    return out
+
+
 def load_inputs(folder):
     cj, rj = folder / "carousel.json", folder / "reel.json"
     if not cj.exists():
@@ -252,8 +352,10 @@ def load_inputs(folder):
     if total_words < CFG["min_total_words"]:
         errors.append(f"The narration has {total_words} words: too few for this variant "
                       f"(aim for {CFG['total_words_hint']}).")
+    errors += check_strategy(reel, slides, scenes)
     if errors:
         raise ContentError("\n".join(errors))
+    carousel = reel_carousel(carousel, scenes)
     # a scene with a spoken title becomes (title, rest): the voice pauses between the two
     texts = []
     for i, s in enumerate(scenes):
@@ -882,6 +984,9 @@ def main():
             "scenes": scenes, "hyperframes": CFG["hyperframes_version"],
             "variant": PROFILE["variant"],
         }
+        plan = json.loads((folder / "reel.json").read_text(encoding="utf-8")).get("plan")
+        if plan:
+            meta["plan"] = plan
         (folder / "reel-meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         log(f"DONE: {final.relative_to(ROOT)}  {dur:.1f}s  {size_mb:.1f} MB  music={meta['music']['file']}")
         return 0

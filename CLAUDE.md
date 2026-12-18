@@ -11,7 +11,7 @@ Every routine run follows the procedure below **exactly** and produces **at most
 
 | File | Purpose | Can it change during a run? |
 |---|---|---|
-| `guide/style-guide.md` | voice, fact rules, carousel structure | **No** |
+| `guide/style-guide.md` | voice, fact rules, carousel structure; section 9: reel target, hooks and endings | **No** |
 | `config.json` | handle, mode (`preview` or `publish`), sheet ID, repo, A/B test settings (`ab_test`) | **No** |
 | `template/carousel.html` | slide design of variant A (the original) | **No** |
 | `variant-b/` | **everything of variant B** ("Film"): carousel and reel templates, fonts, reel settings (`variant.json`), reel rules (`REEL-B.md`); see `variant-b/README.md` | **No** |
@@ -29,7 +29,7 @@ Full example of a valid post: `posts/example-moka/`.
 
 ## Template variant (the A/B test is over: B won)
 
-The A/B test ran from 2026-10-29 to 2026-12-11 and **B ("Film") won**: it is now the only template for new posts. **A** is the original project (`template/carousel.html`, `template/reel/`, reel rules in `REEL-ANIMATED.md`) and is no longer used for new posts; its files stay because older posts point to them. **B** lives entirely in `variant-b/`: its own carousel and reel templates, and its own reel rules (`variant-b/REEL-B.md`: a reel of up to 60 seconds with fuller, explanatory narration). A post's reel always uses the same variant as its carousel.
+The A/B test ran from 2026-10-29 to 2026-12-11 and **B ("Film") won**: it is now the only template for new posts. **A** is the original project (`template/carousel.html`, `template/reel/`, reel rules in `REEL-ANIMATED.md`) and is no longer used for new posts; its files stay because older posts point to them. **B** lives entirely in `variant-b/`: its own carousel and reel templates, and its own reel rules (`variant-b/REEL-B.md`: a reel of 30 to 40 seconds written for the reel target of guide section 9: a hook built on a tension, an Italian scene, an open ending and **no direct call to action**). A post's reel always uses the same variant as its carousel.
 - `config.json` → `ab_test` has `"enabled": false` and `"default": "B"`, so `scripts/ab.py assign` gives **every new post B** and writes it into `carousel.json` as `"variant"`. Still run it at step 3.4. **Never choose, change or remove the variant yourself.**
 - A post that already has a variant keeps it (a rewritten or retried post): an old A post that is retried stays A.
 - `scripts/render.py` and `scripts/reel_animated/build_reel.py` read the variant and load its files and settings; `scripts/log.py` copies it into `log.json`.
@@ -160,7 +160,7 @@ Use **`ig-hashtag-strategist`** (draft only) on the finished caption. Keep guide
 4. If anything is off, fix it and go back to step 4 (re-render if the slides changed). Don't go on while a point of the quality gate fails.
 
 ### 5b. Animated reel
-Follow step 5b of **the reel rules of the post's variant**: `REEL-ANIMATED.md` for **A**, `variant-b/REEL-B.md` for **B** (check with `python3 scripts/ab.py rules posts/<folder>`). Never apply the B rules to an A post or the other way round. In short: write `reel.json` (the narration, one line per slide) using the **`viral-reel-generator`** skill (the copy in `reel-skill/viral-reel-generator/`) for the script and the organization of the reel (draft only, same rules as "Instagram skills"), run `python3 scripts/reel_animated/build_reel.py posts/<folder>`, look at the frames, and write `reel-caption.txt`. The carousel and its caption are final by now and the reel never changes them. If the reel can't be made, **skip the reel, not the post**: say why in the summary and go on.
+For a B post, first read **section 9 of the guide** (reel target, the five mechanisms, hooks and endings with no direct call to action): every new reel is written for that target. Then follow step 5b of **the reel rules of the post's variant**: `REEL-ANIMATED.md` for **A**, `variant-b/REEL-B.md` for **B** (check with `python3 scripts/ab.py rules posts/<folder>`). Never apply the B rules to an A post or the other way round. In short: write `reel.json` (the narration, one line per slide) using the **`viral-reel-generator`** skill (the copy in `reel-skill/viral-reel-generator/`) for the script and the organization of the reel (draft only, same rules as "Instagram skills"), run `python3 scripts/reel_animated/build_reel.py posts/<folder>`, look at the frames, and write `reel-caption.txt`. The carousel and its caption are final by now and the reel never changes them. If the reel can't be made, **skip the reel, not the post**: say why in the summary and go on.
 
 ### 6. Save to GitHub
 Work directly on `main` (don't create `claude/...` branches).
@@ -201,6 +201,7 @@ End the run with a short summary:
 - goal and formula chosen (e.g. "saves, IG5"), hashtag set with the size of each tag, and any skill that was not available
 - outcome: preview created / published (with link) / skipped / error (with reason)
 - reel (see `REEL-ANIMATED.md`): made / not made (reason), duration, music file used or "no music", outcome (preview / published with link / error with reason)
+- reel strategy (B posts, guide section 9): mechanism, tension of the hook and why the hook and the ending should make the 25-44 target react without a direct call to action; the spoken hook, the on-screen hook and the ending line
 - A/B test: the last line printed by `scripts/ab_report.py` (frozen posts per variant, carousel views, reel watch time), plus any `WARNING` it printed
 - if `token_refreshed_on` in `config.json` is older than 50 days or not filled in: **"WARNING: refresh the Instagram token"**
 

@@ -27,7 +27,7 @@ Use `ig-caption-writer` (step 3) and `ig-hashtag-strategist` (step 4) with **the
 ## Procedure
 
 ### 0. Prepare
-Read `config.json` (`reels` section) and sections 3, 4 and 7 of `guide/style-guide.md`.
+Read `config.json` (`reels` section) and sections 3, 4, 7 and **9** of `guide/style-guide.md`. Section 9 (reel target, hooks and endings) decides how the caption is written: the clip is someone else's, but the caption speaks to the page's reel target.
 
 ### 1. Pick the reel
 1. If the `routine-fire-payload` block contains an ID (e.g. "ID: 3"), use the folder `reels/003-*` and jump to step 2.
@@ -51,10 +51,11 @@ To skip: `python3 scripts/reels_log.py add --id <ID> --title "<video title>" --f
 ### 3. Write the caption
 Use **`ig-caption-writer`** (draft only) to write `caption.txt` in the reel folder, in **US English**, following the voice of the guide (section 3) and this structure:
 
-1. **Hook** (first line, ≤ 125 characters): makes sense on its own, says what the viewer will get from the clip. It must not misquote the creator.
+0. **Plan first** (guide, section 9): choose the **mechanism** that fits the clip (`unwritten rules`, `personal memory`, `slow life`, `sensory ritual`, `practical utility`), the **tension** the hook opens, and **why** hook and ending should make the 25-44 target react without a direct call to action. They go in the final summary.
+1. **Hook** (first line, ≤ 125 characters): makes sense on its own and opens the chosen tension, in the direction of section 9 (adapt it, never copy the examples). It must not misquote the creator.
 2. **Body:** 1–3 short sentences that add context for someone making coffee at home (why it matters, how it relates to the moka pot or home espresso, an Italian angle if it's real). Don't repeat the subtitles.
    For a clip **without speech**, the caption is the only explanation: say what the viewer is watching, based only on the frames and the owner's notes. Any fact beyond what is visible needs a source (point 5); if you aren't sure what the clip shows, don't guess: skip the reel.
-3. **One closing question**, specific to the topic (no "what do you think?", no engagement bait).
+3. **An open ending line** in the direction of section 9: a reflective thought or a light provocation that makes people recognize themselves. **No closing question asking for comments**, no "save", "share", "follow", "tag", "link in bio".
 4. A blank line, then the **attribution line**, mandatory (license CC BY): it is the **only** credit, the video has none on screen. Take it from `source.json`:
    `Clip: "<video.title>" by <video.channel> (youtube.com/watch?v=<video.youtube_id>), CC BY 3.0. Trimmed, reframed and subtitled.`
    (for a clip without speech the last sentence is "Trimmed and reframed.", as in `source.json` → `attribution`)
@@ -71,7 +72,7 @@ Use **`ig-hashtag-strategist`** (draft only) on the finished caption: 3–5 hash
 
 ### 5. Quality gate
 - *Clip:* checked in step 2; if the clip has speech, the subtitles in `subtitles.srt` match what is said (if they are badly wrong, skip the reel with the reason "subtitles wrong"). Clips without speech have no `subtitles.srt`: that's expected.
-- *Caption:* the hook stands alone in 125 characters; one idea; one specific question; no engagement bait; attribution line present and complete (title, channel, link with the video ID, CC BY 3.0, the changes made, as in `source.json` → `attribution`).
+- *Caption:* the hook stands alone in 125 characters and opens the tension of the plan; one idea; an open ending line with **no direct call to action and no closing question** (guide, section 9); attribution line present and complete (title, channel, link with the video ID, CC BY 3.0, the changes made, as in `source.json` → `attribution`).
 - *Hashtags:* 3–5, on-topic, at most one broad, different from the last 3 reels.
 Fix anything that fails before going on.
 
@@ -96,6 +97,7 @@ git push origin HEAD:main
 ### 8. Final summary
 - reel used (ID, video title, channel, clip length)
 - goal and formula, hashtag set with the size of each tag, any skill not available
+- reel strategy (guide, section 9): mechanism, tension of the hook, and why hook and ending should make the 25-44 target react without a direct call to action
 - outcome: preview created / published (with link) / skipped (with reason) / error (with reason)
 - how many reels are still ready (`python3 scripts/reels_log.py ready`); if 0 or 1: "Few reels left: add rows to the Idee Reel sheet and run run-reels.bat"
 - if `token_refreshed_on` in `config.json` is older than 50 days or not filled in: **"WARNING: refresh the Instagram token"**

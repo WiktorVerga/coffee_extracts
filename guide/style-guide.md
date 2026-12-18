@@ -127,3 +127,64 @@ Total length: about 900 characters max.
 - [ ] At least 2 different slide types between cover and closing
 - [ ] Caption with hook, body, question, sources and 3–5 hashtags
 - [ ] US spelling, none of the banned words
+
+## 9. Reels: target, hooks and endings
+
+This section applies to **every new reel**: the animated reel of each post (`variant-b/REEL-B.md`) and the caption of the clip reels (`REELS.md`). It does **not** change the carousels or their captions (sections 5 and 7). If a skill's advice (for example `viral-reel-generator`) contradicts this section, this section wins.
+
+### Target and goal
+
+- **Who:** people outside Italy, mostly **25 to 44 years old**, interested in Italian coffee culture, **travel in Italy**, Italian words and rituals, and coffee at home (moka pot, home barista). Always simple US English.
+- **What they look for:** not only information but **belonging**: recognizing a scene, remembering a trip, imagining living it. Home coffee matters to them for savings, convenience, ritual and quality.
+- **Goal now:** grow in the niche before any collaboration. Milestone: **1,000 quality followers**. A reel earns them by making people stay, comment, share with someone they were in Italy with, save for their next trip, and follow to stay in that world, **without ever asking**.
+
+### The five mechanisms (every reel uses exactly one)
+
+| Mechanism (`plan.mechanism`) | Why it works with the target | How it looks |
+|---|---|---|
+| `unwritten rules` | the viewer asks "did I break this rule without knowing?": a small identity test tied to their trip | a habit told from the inside, light provocation, never angry |
+| `personal memory` | they recognize a scene, remember a trip or imagine living it | the bar below home, not monuments; "just landed", the morning stop at the counter |
+| `slow life` | the ending leaves a thought about time, work and simplicity | dolce far niente, two minutes at the counter, life before work |
+| `sensory ritual` | a concrete scene, sounds, morning, anti-hack authenticity | the cup, the sugar packet, the spoon, the marble counter, the moka on the stove |
+| `practical utility` | the 25-44 viewer uses creators to plan trips and improve daily life | the technique always inside a morning, a bar or a trip, never a cold manual |
+
+### Hook (first 3 seconds)
+
+Light provocation about something Italian, never one that makes the viewer angry. It opens **one** of these tensions (`plan.tension`):
+- `rule broken without knowing`
+- `travel memory` (a memory of a trip, brought back)
+- `tourist vs local`
+- `unnoticed Italian detail`
+- `Italian rhythm vs your rhythm`
+
+Directions, **to adapt every time, never to copy as they are**:
+- "You probably did this in Italy without noticing."
+- "This is why coffee in Italy never felt like coffee at home."
+- "In Italy, this small thing says a lot about you."
+- "You were not doing it wrong. You were just not in Italy."
+- "Somewhere in Italy, someone is doing this right now."
+
+No openings like "Today we talk about", "In this video", "Let's dive in".
+
+### Ending (no direct call to action)
+
+**Never a direct ask:** no "save this", "comment below", "follow for more", "share this with…", "tag a friend", "let me know", and no forced two-choice question ("Team A or team B?"). It shows that you are asking for engagement and it breaks the tone.
+
+The ending leaves an **open thought** that makes people want to comment because they recognize themselves, share because they think of someone they were in Italy with, save because they want to remember it on their next trip, follow because they want to stay in that world. Directions, **to adapt, never to copy**:
+- "Maybe it was never really about the coffee."
+- "Next time you hear this in an Italian bar, you'll remember."
+- "Some mornings in Italy start exactly like this."
+- "And somehow, two minutes at the counter can stay with you for years."
+- "Italy has a way of making small rituals feel important."
+
+### Structure of a reel
+
+- **30 to 40 seconds**, one idea, short sentences, on-screen text readable without audio.
+- **First scene:** a concrete Italian scene (the counter, the cup, the moka, an Italian street, morning light, a gesture), never an introduction.
+- **Body:** a simple explanation, with a concrete Italian detail every few seconds (taken from the post: no new facts).
+- **Ending:** a reflective thought or a light provocation, never a request.
+- **Tone:** warm, competent, curious. Never arrogant, never "you're wrong, Italians do it right". The rules of sections 3 and 4 still apply: habits are habits, not laws ("many Italians", "usually", "at most bars"), no "Real Italians would never…", no "like a true Italian", no clichés.
+
+### What the routine reports
+
+Every reel states in its final summary: the **mechanism**, the **tension** of the hook, and **why** the hook and the ending should make the 25-44 target react without a direct call to action (the same text as `plan` in `reel.json`).
