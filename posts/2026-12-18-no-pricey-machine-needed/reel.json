@@ -1,0 +1,8 @@
+{ "scenes": [
+ { "say": "Good coffee at home doesn't start with an expensive machine. In many Italian homes, it starts on the stove." },
+ { "say": "That belief is false, with one exception. True espresso needs about nine bar of pressure, which only a machine reaches. For a strong, short cup, a stovetop moh-ka is enough." },
+ { "say": "A moh-ka holds water at the bottom and ground coffee in the middle. The stove heats the water, and steam pushes it up through the coffee." },
+ { "say": "That steam reaches about one to two bar, while a machine pushes at about nine. Less pressure makes a different drink, so you get strong coffee, not espresso." },
+ { "say": "A French press skips pressure completely, because coarse ground coffee simply steeps in hot water for about four minutes. The cup comes out fuller, with a little sediment." },
+ { "say": "True espresso needs a machine, but a strong, short cup only needs a moh-ka and a stove. Send this to a friend shopping for a machine." }
+] }

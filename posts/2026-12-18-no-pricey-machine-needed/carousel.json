@@ -1,0 +1,12 @@
+{
+  "variant": "B",
+  "series": "Myth or fact",
+  "slides": [
+    { "type": "cover", "kicker": "Myth or fact", "title": "Bar-style coffee at home, without a pricey machine", "subtitle": "Many Italian homes brew it in a small pot on the stove." },
+    { "type": "myth", "myth": "You need an expensive machine to make good coffee at home.", "verdict": "false", "truth": "For true espresso you need about 9 bar of pressure, and that takes a machine. For a strong, short, Italian-style cup at home, a stovetop moka is enough." },
+    { "type": "text", "title": "The moka, Italy's kitchen coffee pot", "body": "A moka has three parts: water at the bottom, ground coffee in the middle, an empty chamber on top. The stove heats the water, and steam pushes it up through the coffee.", "highlight": "It sits on many Italian stoves, ready for breakfast." },
+    { "type": "number", "number": "1–2", "unit": "bar", "caption": "A moka brews at about 1 to 2 bar. Espresso machines push water at about 9. So it's strong coffee, not espresso." },
+    { "type": "compare", "title": "Two cheap ways to brew", "left": { "label": "Moka", "points": ["Brews right on the stove", "Steam pushes water through", "Short, strong, intense cup"] }, "right": { "label": "French press", "points": ["Coffee steeps in hot water", "Coarse grind, about 4 minutes", "Fuller body, a little sediment"] } },
+    { "type": "closing", "title": "Skip the pricey machine, keep the ritual", "body": "True espresso needs a machine. A strong, short cup at home needs a moka and a stove.", "cta": "Send this to a machine shopper" }
+  ]
+}
