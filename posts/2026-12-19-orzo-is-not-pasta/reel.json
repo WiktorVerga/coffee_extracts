@@ -1,0 +1,17 @@
+{
+  "plan": {
+    "mechanism": "unwritten rules",
+    "tension": "tourist vs local",
+    "why": "Anyone who knows orzo only as pasta gets a light 'wait, really?' and travelers remember the word on a bar menu; the ending leaves a quiet counter scene, so people comment their own orzo story, keep it for their next trip or think of who they traveled with, without being asked."
+  },
+  "scenes": [
+    { "say": "Order ord-zoh at an Italian bar, and nobody brings you pasta.",
+      "screen": { "title": "Order orzo in Italy. Nobody brings pasta.", "subtitle": "At the bar, it comes in a cup." } },
+    { "say": "In Italian, ord-zoh simply means barley, the plant and its grain. The pasta is often called ree-zoh-nee there." },
+    { "say": "Caf-feh dord-zoh is roasted, ground barley, brewed like coffee at the bar or in a moh-ka." },
+    { "say": "But it isn't a weaker coffee. There's no coffee in it, and plain barley has no caffeine." },
+    { "say": "Abroad, ord-zoh sits in your soup. At the counter, people order it instead of an espresso, sometimes with milk." },
+    { "say": "Somewhere in Italy, someone is ordering one right now. And nobody at the counter is thinking of pasta.",
+      "screen": { "title": "Somewhere in Italy, someone is ordering an orzo right now.", "body": "" } }
+  ]
+}

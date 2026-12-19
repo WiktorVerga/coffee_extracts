@@ -1,0 +1,12 @@
+{
+  "variant": "B",
+  "series": "One word",
+  "slides": [
+    { "type": "cover", "kicker": "One word", "title": "In Italy, orzo isn't pasta. It's a coffee.", "subtitle": "Except there's no coffee in it. So what's in the cup?" },
+    { "type": "text", "title": "Orzo means barley", "body": "In Italian, orzo is the word for barley, the plant and its grain. The rice-shaped pasta sold abroad as orzo is often called risoni in Italy.", "highlight": "Orzo = barley." },
+    { "type": "steps", "title": "So what is caffè d'orzo?", "steps": ["Caffè d'orzo means barley coffee: barley, no coffee beans", "The barley grains are roasted, then ground", "It's brewed like coffee, at the bar or in a moka, the stovetop pot"] },
+    { "type": "myth", "myth": "Caffè d'orzo is just a weaker coffee.", "verdict": "false", "truth": "There's no coffee in it at all, and plain roasted barley has no caffeine. It looks like coffee, but it comes from a different plant." },
+    { "type": "compare", "title": "Abroad vs at the bar", "left": { "label": "Abroad", "points": ["A small, rice-shaped pasta", "Cooked in soups and salads", "Found in the pasta aisle"] }, "right": { "label": "At an Italian bar", "points": ["A hot drink of roasted barley", "Ordered instead of an espresso", "Also with milk, like a cappuccino"] } },
+    { "type": "closing", "title": "In Italy, orzo is barley, in a cup", "body": "Somewhere in Italy, someone is ordering an orzo at the counter, and nobody is thinking of pasta." }
+  ]
+}

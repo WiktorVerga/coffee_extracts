@@ -1,0 +1,74 @@
+{
+  "duration": 38.33,
+  "size_mb": 9.92,
+  "voice": "af_heart",
+  "voice_speed": 1.0,
+  "music": {
+    "file": "Satie - Gymnopédie No1.mp3",
+    "start": 5,
+    "gain_db": -6
+  },
+  "scenes": [
+    {
+      "start": 0.0,
+      "dur": 4.367,
+      "first": 0.0,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 0.12,
+      "voice_dur": 3.797
+    },
+    {
+      "start": 4.367,
+      "dur": 7.503,
+      "first": 0.06,
+      "step": 2.626,
+      "items": 3,
+      "voice_start": 4.487,
+      "voice_dur": 6.933
+    },
+    {
+      "start": 11.871,
+      "dur": 6.138,
+      "first": 0.06,
+      "step": 1.432,
+      "items": 4,
+      "voice_start": 11.991,
+      "voice_dur": 5.568
+    },
+    {
+      "start": 18.009,
+      "dur": 5.37,
+      "first": 0.06,
+      "step": 1.879,
+      "items": 3,
+      "voice_start": 18.129,
+      "voice_dur": 4.8
+    },
+    {
+      "start": 23.379,
+      "dur": 7.311,
+      "first": 0.06,
+      "step": 2.559,
+      "items": 3,
+      "voice_start": 23.499,
+      "voice_dur": 6.741
+    },
+    {
+      "start": 30.69,
+      "dur": 7.616,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 1,
+      "voice_start": 30.81,
+      "voice_dur": 5.696
+    }
+  ],
+  "hyperframes": "0.8.137",
+  "variant": "B",
+  "plan": {
+    "mechanism": "unwritten rules",
+    "tension": "tourist vs local",
+    "why": "Anyone who knows orzo only as pasta gets a light 'wait, really?' and travelers remember the word on a bar menu; the ending leaves a quiet counter scene, so people comment their own orzo story, keep it for their next trip or think of who they traveled with, without being asked."
+  }
+}
