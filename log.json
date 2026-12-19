@@ -477,5 +477,17 @@
     "media_id": "18103607009439489",
     "permalink": "https://www.instagram.com/p/DhGbl3jI2iv/",
     "variant": "B"
+  },
+  {
+    "date": "2026-12-19 15:16",
+    "id": "38",
+    "idea": "«Orzo» non è la pasta: è il «caffè» senza caffè",
+    "series": "One word",
+    "status": "error",
+    "folder": "posts/2026-12-19-orzo-is-not-pasta",
+    "reason": "POST me/media → HTTP 401: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":0,\"fbtrace_id\":\"AL5gEAnu_3W63UnxteWhEJ6",
+    "media_id": "",
+    "permalink": "",
+    "variant": "B"
   }
 ]
