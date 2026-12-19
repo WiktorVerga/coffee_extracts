@@ -68,7 +68,7 @@ The system publishes without human review, so:
   - rich topic → up to 10, never more
 - **Slide 1 — Cover:** promises something specific. Title **8 words max**. It must make people want to swipe.
 - **Middle slides:** **one idea per slide**. Use **at least 2 different slide types** (see below) to keep the rhythm.
-- **Last slide — Closing:** sums up in one sentence and ends with a simple call to action: save, share, or answer a question.
+- **Last slide — Closing:** the title sums up the idea; the body ends on an **open thought** in the direction of section 9 (a reflective line or a light provocation that makes people recognize themselves). **No call to action**: no "save", "share", "follow", "comment", "tag", and no `cta` field.
 
 ### Slide types and text limits
 
@@ -81,7 +81,7 @@ The system publishes without human review, so:
 | `compare` | A vs B | title ≤ 6 words, 2 columns, 2–4 points per column, each ≤ 8 words |
 | `myth` | checking a common belief | myth ≤ 14 words, verdict `true` or `false`, truth ≤ 35 words |
 | `tip` | the practical trick (max 1 per carousel) | body ≤ 30 words |
-| `closing` | always last | title ≤ 8 words, body ≤ 20 words, cta ≤ 6 words |
+| `closing` | always last | title ≤ 8 words, body ≤ 20 words (the open thought), **no cta** |
 
 If the text doesn't fit, **shorten the text**, never shrink the type.
 
@@ -107,7 +107,7 @@ Fixed structure:
 
 1. **First line:** a hook that is different from the cover title (≤ 125 characters, because that's what shows before "more").
 2. **Body:** 2–4 short sentences that **add** something to the slides (context, an example, a bit of culture), without repeating them.
-3. **Closing question** for comments, tied to the topic.
+3. **Ending line:** an open thought in the direction of section 9, tied to the topic, that makes people want to comment, share, save or follow **without being asked**. No closing question asking for comments, no "save this", "share with…", "follow for more", "tag a friend", no two-choice questions.
 4. A blank line, then **Sources:** the source of every figure or fact used in the slides and caption, as "Name of the source (website.com)" separated by semicolons. Links aren't clickable in Instagram captions, so the site name is enough.
 5. A blank line, then **3–5 hashtags**: 2 general ones from the base list + 1–3 specific ones.
 
@@ -125,12 +125,13 @@ Total length: about 900 characters max.
 - [ ] Every Italian word is explained the first time it appears
 - [ ] Temperatures in °F with °C in parentheses
 - [ ] At least 2 different slide types between cover and closing
-- [ ] Caption with hook, body, question, sources and 3–5 hashtags
+- [ ] Caption with hook, body, open ending line (no direct call to action), sources and 3–5 hashtags
+- [ ] Closing slide: recap and open thought, no `cta`, no request (section 9)
 - [ ] US spelling, none of the banned words
 
 ## 9. Reels: target, hooks and endings
 
-This section applies to **every new reel**: the animated reel of each post (`variant-b/REEL-B.md`) and the caption of the clip reels (`REELS.md`). It does **not** change the carousels or their captions (sections 5 and 7). If a skill's advice (for example `viral-reel-generator`) contradicts this section, this section wins.
+This section applies to **every new reel**: the animated reel of each post (`variant-b/REEL-B.md`) and the caption of the clip reels (`REELS.md`). Its **ending rules** ("Ending (no direct call to action)") apply to the **carousels and their captions** too (sections 5 and 7): the closing slide and the caption end on an open thought, never on a request. If a skill's advice (for example `viral-reel-generator`, `ig-carousel-planner` or `ig-caption-writer`) contradicts this section, this section wins.
 
 ### Target and goal
 

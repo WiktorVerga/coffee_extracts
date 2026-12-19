@@ -163,7 +163,7 @@ Output in `highlights/out/`:
 | `qa` | question, answer | 16 / 35 words |
 | `tip` | body (label optional) | 25 words |
 | `sticker` | title, body | 7 / 16 words, leaves an empty area for a sticker |
-| `closing` | title, body, cta | 8 / 20 / 5 words |
+| `closing` | title, body (open thought; no cta, see guide section 9) | 8 / 20 words |
 
 To answer a new question, add a `qa` frame to the `qa` group and re-render only that group.
 To change colors, fonts or icons, edit `template/story.html` and `template/highlight-cover.html` (open them in a browser to preview: the dashed lines show the areas Instagram covers and where the sticker goes; they don't appear in the images).

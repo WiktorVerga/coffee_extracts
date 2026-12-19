@@ -50,13 +50,13 @@ Four skills raise the quality of the post and of its reel. Call each one with th
 | Skill | Step | What it does for this project |
 |---|---|---|
 | `ig-carousel-planner` | 3 | plans the carousel: formula, slide order, what goes on each slide |
-| `ig-caption-writer` | 3c | writes the caption: hook, body, call to action, voice scrub |
+| `ig-caption-writer` | 3c | writes the caption: hook, body, open ending line (never a direct call to action), voice scrub |
 | `ig-hashtag-strategist` | 3d | picks the hashtag set, sized and matched to the content |
 | `viral-reel-generator` (copy in `reel-skill/`) | 5b | writes the script and organizes the animated reel: hook, retention beats, scene order, anti-AI-slop writing |
 
 Rules for using them in a routine run (nobody is there to answer questions):
 
-1. **The guide wins.** If a skill's advice contradicts `guide/style-guide.md` or this file, follow the guide. Known cases: no emoji, no brands or company names (even as the "named entity" a skill asks for), a number only if it is widely accepted and sourced, the caption structure and "Sources:" line (guide, section 7), the slide types and word limits (guide, section 5), the base hashtag list.
+1. **The guide wins.** If a skill's advice contradicts `guide/style-guide.md` or this file, follow the guide. Known cases: **no direct call to action anywhere** (no "save this", "share", "follow for more", "comment below", no closing question asking for comments: guide, section 9), no emoji, no brands or company names (even as the "named entity" a skill asks for), a number only if it is widely accepted and sourced, the caption structure and "Sources:" line (guide, section 7), the slide types and word limits (guide, section 5), the base hashtag list.
 2. **Draft only. Never let a skill publish.** Do not run their publishing steps: `lib.publish`, Publora, media upload, scheduling, `lib.illustrate`. Publishing happens only in step 7, through `scripts/publish.py`.
 3. **No questions, no approval card.** Skip the skills' "gather inputs" questions and "approval card" steps. Choose the goal and the formula yourself (below) and report them in the final summary.
 4. **Never invent specifics.** If a skill asks for a figure, date or example you don't have from the sheet or a reliable source, leave it out.
@@ -98,7 +98,7 @@ and go back to step 1 with the next candidate (at most 3 attempts per run).
    - slide 1 is a promise with an open loop, never a bare title (cover title ≤ 8 words)
    - the strongest point sits on slide 2 or 3, one point per slide, readable in 2 seconds
    - the number of slides matches the real content (guide, section 5): never pad
-   - the last slide recaps in one sentence and has a single ask
+   - the last slide recaps in one sentence and ends on an open thought (guide, sections 5 and 9): **no ask**, no `cta`
 3. Write `carousel.json` from the plan, in this shape (slide types and word limits are in the guide, section 5):
 
 ```json
@@ -112,11 +112,11 @@ and go back to step 1 with the next candidate (at most 3 attempts per run).
     { "type": "compare", "title": "...", "left": { "label": "...", "points": ["...", "..."] }, "right": { "label": "...", "points": ["...", "..."] } },
     { "type": "myth", "myth": "...", "verdict": "false", "truth": "..." },
     { "type": "tip", "label": "The tip", "body": "..." },
-    { "type": "closing", "title": "...", "body": "...", "cta": "..." }
+    { "type": "closing", "title": "...", "body": "..." }
   ]
 }
 ```
-   Optional fields: `kicker`, `subtitle`, `highlight`, `unit`, the `title` of `number`, `body` and `cta` of `closing`.
+   Optional fields: `kicker`, `subtitle`, `highlight`, `unit`, the `title` of `number`. The `body` of `closing` is the open thought: write it. **Never write `cta`**: `scripts/render.py` refuses it, and it refuses direct calls to action and clichés in any slide text (list in `variant-b/variant.json` → `reel.banned_phrases`).
    Don't write a `variant` field: the next point adds it.
 4. **Assign the template variant** (A/B test):
    - `publish` mode: `python3 scripts/ab.py assign posts/<folder>`
@@ -133,7 +133,7 @@ Every figure or fact in the slides and caption needs a source (guide, section 4)
 Use **`ig-caption-writer`** (draft only, see "Instagram skills") to write `caption.txt`, in the structure of guide section 7:
 - the hook (first line, ≤ 125 characters) must make sense on its own and promise something specific, different from the cover title
 - body: one idea, short lines, adds something the slides don't say
-- one closing question, specific to the topic, as the only call to action (not "what do you think?", no engagement bait)
+- an **open ending line**, specific to the topic, in the direction of guide section 9: it makes people want to comment, share, save or follow **without asking**. No closing question asking for comments, no "save/share/follow/tag", no engagement bait. Ignore the skill's call-to-action step.
 - apply the skill's voice scrub (no cluster of AI-sounding words, few em dashes, no "The result?" or "Here's the thing" style reveals) together with the guide's banned words
 - "Sources:" line as in the guide, using only sources found in step 3b
 
@@ -147,15 +147,15 @@ Use **`ig-hashtag-strategist`** (draft only) on the finished caption. Keep guide
 ### 4. Render the images
 `python3 scripts/render.py posts/<folder>` (it uses the template of the post's variant; it prints which one)
 - exit **0**: continue
-- exit **2**: read the messages, **shorten the text** in `carousel.json` (don't touch the template) and try again. 3 attempts max.
+- exit **2**: read the messages and fix `carousel.json`: **shorten the text**, remove a `cta`, rewrite a phrase that is not allowed (don't touch the template). Try again. 3 attempts max.
 - exit **3**, or 3 failed attempts: log `--status error` with the reason, commit and push, stop.
 
 ### 5. Check the result
 1. Look at **every** `slide-XX.jpg` with the Read tool: readable text, no awkward line breaks, no overlaps.
 2. Go through the guide's checklist (section 8) for the slides and the caption.
 3. **Quality gate** (this is the last check before saving and before any publishing). Reread the carousel, caption and hashtags once more with the three skills' criteria:
-   - *Carousel:* slide 1 is a promise with an open loop; the best point is early; one idea per slide; no padding; the last slide has a recap and a single ask.
-   - *Caption:* the hook stands alone in 125 characters; one idea; one specific call to action; no engagement bait; no AI-sounding phrasing.
+   - *Carousel:* slide 1 is a promise with an open loop; the best point is early; one idea per slide; no padding; the last slide has a recap and an open thought, **no ask and no `cta`**.
+   - *Caption:* the hook stands alone in 125 characters; one idea; an open ending line with **no direct call to action and no closing question**; no engagement bait; no AI-sounding phrasing.
    - *Hashtags:* 3–5, all on-topic, at most one broad, different from the last 3 posts.
 4. If anything is off, fix it and go back to step 4 (re-render if the slides changed). Don't go on while a point of the quality gate fails.
 

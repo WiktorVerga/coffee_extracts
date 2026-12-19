@@ -19,6 +19,7 @@ Exit codes:
 """
 import json
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -37,8 +38,11 @@ LIMITS = {
     "compare": {"title": 6},
     "myth": {"myth": 14, "truth": 35},
     "tip": {"body": 30},
-    "closing": {"title": 8, "body": 20, "cta": 6},
+    "closing": {"title": 8, "body": 20},
 }
+# Text fields checked for direct calls to action (guide, section 9)
+TEXT_FIELDS = ("kicker", "title", "subtitle", "body", "highlight", "caption", "myth", "truth", "label")
+
 
 
 def words(value):
@@ -47,8 +51,9 @@ def words(value):
     return len(str(value or "").split())
 
 
-def check_structure(data):
-    """Blocking errors and warnings about the carousel structure."""
+def check_structure(data, banned=()):
+    """Blocking errors and warnings about the carousel structure.
+    banned: direct calls to action and cliches refused in the slide text (guide, section 9)."""
     errors, warnings = [], []
     slides = data.get("slides", [])
     if not 5 <= len(slides) <= 10:
@@ -72,6 +77,18 @@ def check_structure(data):
             n = words(s.get(field))
             if n > maximum:
                 errors.append(f"Slide {i} ({kind}): '{field}' has {n} words, max {maximum}.")
+        if kind == "closing" and str(s.get("cta") or "").strip():
+            errors.append(f"Slide {i} (closing): remove 'cta'. The closing ends with an open thought in the body, "
+                          "never with a request (guide, sections 5 and 9).")
+        texts = [str(s.get(f) or "") for f in TEXT_FIELDS] + [str(x) for x in s.get("steps", [])]
+        for side in ("left", "right"):
+            col = s.get(side) or {}
+            texts += [str(col.get("label") or "")] + [str(x) for x in col.get("points", [])]
+        low = " " + re.sub(r"\s+", " ", " ".join(texts).lower().replace("\u2019", "'")) + " "
+        for p in banned:
+            ph = str(p).lower().strip()
+            if ph and re.search(r"(?<![a-z'])" + re.escape(ph) + r"(?![a-z])", low):
+                errors.append(f"Slide {i} ({kind}): \"{p}\" is not allowed (no direct call to action, no cliches: guide, section 9).")
         if kind == "myth" and str(s.get("verdict", "")).lower() not in ("true", "false"):
             errors.append(f"Slide {i}: a 'myth' slide needs \"verdict\": \"true\" or \"false\".")
         if kind == "number" and len(str(s.get("number", ""))) > 6:
@@ -139,7 +156,11 @@ def main():
         sys.exit(3)
     print(f"Template: variant {variant} ({template.relative_to(ROOT).as_posix()})")
 
-    errors, warnings = check_structure(data)
+    try:   # the variant's list of banned phrases (variant-b/variant.json -> reel.banned_phrases)
+        banned = ab.profile(variant).get("reel", {}).get("banned_phrases", [])
+    except ab.ABError:
+        banned = []
+    errors, warnings = check_structure(data, banned)
     for w in warnings:
         print("WARNING:", w)
     if errors:
