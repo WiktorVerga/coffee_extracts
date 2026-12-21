@@ -1,0 +1,17 @@
+{
+  "plan": {
+    "mechanism": "personal memory",
+    "tension": "unnoticed Italian detail",
+    "why": "Anyone who stood at a Neapolitan counter realizes a coffee may have been waiting there for someone, an Italian detail they never noticed; the ending leaves a quiet image of a stranger's kindness, so people comment their own Naples memory, keep it for their next trip or think of who they traveled with, without being asked."
+  },
+  "scenes": [
+    { "say": "In Naples, some coffees are paid for before anyone drinks them.",
+      "screen": { "title": "In Naples, some coffees are paid before anyone drinks them.", "subtitle": "" } },
+    { "say": "Sos-peh-zoh means suspended, left pending. So a caf-feh sos-peh-zoh is an espresso already paid for, waiting at the bar." },
+    { "say": "You order a coffee and pay for two. Later, someone who can't afford one asks, and gets it free." },
+    { "say": "A normal caf-feh is paid by whoever drinks it. A sos-peh-zoh is paid by a stranger you never meet." },
+    { "say": "The custom faded after the war, then came back after the two thousand eight recession." },
+    { "say": "Somewhere in Naples, a coffee is already paid for. Whoever drinks it will never know who paid.",
+      "screen": { "title": "Somewhere in Naples, a coffee is already paid for.", "body": "Whoever drinks it will never know who paid." } }
+  ]
+}

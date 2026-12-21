@@ -1,0 +1,12 @@
+{
+  "variant": "B",
+  "series": "One word",
+  "slides": [
+    { "type": "cover", "kicker": "One word", "title": "In Naples, you can buy a stranger's coffee", "subtitle": "Paid today, drunk later, by someone you'll never meet." },
+    { "type": "text", "title": "Sospeso means suspended", "body": "In Italian, sospeso means suspended, left pending. A caffè sospeso is an espresso that's already paid for but not yet drunk. It waits at the bar for someone who needs it.", "highlight": "Paid for, not yet drunk." },
+    { "type": "steps", "title": "How it works at the bar", "steps": ["You order a coffee and pay for two", "You drink yours, and the second stays suspended", "Later, someone who can't afford one asks if there's a sospeso", "The barista serves it, at no charge"] },
+    { "type": "compare", "title": "Un caffè vs a sospeso", "left": { "label": "Un caffè", "points": ["Paid by the person drinking it", "Usually drunk on the spot"] }, "right": { "label": "Caffè sospeso", "points": ["Paid by someone else", "Waits until someone asks", "The two never meet"] } },
+    { "type": "text", "title": "An old custom, revived", "body": "The custom faded in the boom years after World War II. It came back after the 2008 recession, and cafés outside Italy borrowed it as suspended coffee.", "highlight": "Born in Naples, now found abroad." },
+    { "type": "closing", "title": "A coffee paid for, waiting for someone", "body": "Somewhere in Naples, a coffee is already paid for, and whoever drinks it will never know who paid." }
+  ]
+}
