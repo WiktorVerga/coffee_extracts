@@ -68,6 +68,7 @@ The system publishes without human review, so:
   - rich topic → up to 10, never more
 - **Slide 1 — Cover:** promises something specific. Title **8 words max**. It must make people want to swipe.
 - **Middle slides:** **one idea per slide**. Use **at least 2 different slide types** (see below) to keep the rhythm.
+- **The slides build up to an answer:** the cover opens a curiosity, each middle slide adds one real piece of the explanation, the **second-to-last slide gives the full answer**, the last one closes. The reel uses the same slides in the same order (section 9, "Structure of a reel").
 - **Last slide — Closing:** the title sums up the idea; the body ends on an **open thought** in the direction of section 9 (a reflective line or a light provocation that makes people recognize themselves). **No call to action**: no "save", "share", "follow", "comment", "tag", and no `cta` field.
 
 ### Slide types and text limits
@@ -92,7 +93,7 @@ Every idea belongs to one of these series. The sheet's *Rubrica* column is in It
 | Series | Sheet value (Italian) | What it is |
 |---|---|---|
 | **How-to** | Guida pratica | how to do something (e.g. "Fill a moka pot the right way") |
-| **Myth or fact** | Mito o verità | a common belief, checked: state the belief, say right away whether it's true or false, then explain why |
+| **Myth or fact** | Mito o verità | a common belief, checked: state the belief, say right away whether it's true or false, then build up to what is true instead and why (second-to-last slide) |
 | **Side by side** | Confronto | two things compared (e.g. "Arabica vs robusta"). Turn the data into how it feels in the cup, like a personal experience: "Arabica gives your coffee that slightly tangy note", "Robusta brings the crema everyone loves on an espresso" |
 | **Inside the cup** | Dentro la tazza | the physics or chemistry behind it, made simple |
 | **One word** | Una parola | one Italian coffee word, explained in a short carousel |
@@ -178,14 +179,27 @@ The ending leaves an **open thought** that makes people want to comment because 
 - "And somehow, two minutes at the counter can stay with you for years."
 - "Italy has a way of making small rituals feel important."
 
-### Structure of a reel
+### Structure of a reel: hook, build-up, resolution, open ending
 
-- **30 to 40 seconds**, one idea, short sentences, on-screen text readable without audio.
-- **First scene:** a concrete Italian scene (the counter, the cup, the moka, an Italian street, morning light, a gesture), never an introduction.
-- **Body:** a simple explanation, with a concrete Italian detail every few seconds (taken from the post: no new facts).
-- **Ending:** a reflective thought or a light provocation, never a request.
+The hook and the ending above decide **the first and the last scene only**. Everything between them is a **clear explanation**. Being vague, teasing or poetic in the middle is a mistake: whoever is still watching is already curious, and now wants to understand.
+
+| Part | Scene | What it does |
+|---|---|---|
+| **Hook** | first | opens one curiosity, as described above |
+| **Build-up** | from the second to the third-to-last | each scene explains **one real piece** the viewer needs to reach the answer, and follows from the scene before |
+| **Resolution** | second-to-last | **the answer to the hook**, complete and explicit, put together from the pieces of the build-up |
+| **Ending** | last | the open thought, never a request |
+
+- **The hook can take many forms.** A question, a sentence that intrigues, something unexpected, a fun fact to explain, a false myth to tell, a legend or a belief to debunk. Vary them from one reel to the next: a question is only one option. Whatever the form, know exactly **what the viewer now wants to find out**: that is what the resolution must give them.
+- **Hold the answer, not the information.** Until the resolution, never state the answer; but every build-up scene must teach something complete and concrete. A scene that only repeats the mystery ("but there's more to it") is another hook: cut it.
+- **One line of reasoning.** Each build-up scene is a clue or a step: remove it and the resolution is harder to understand. If it can be removed with no loss, or could swap places with any other, it is a side fact: leave it out, or save it for the caption.
+- **Make the links audible:** "the first clue", "because", "so", "that's why", "then". The viewer should always know why this scene comes after the last one.
+- **The resolution pays off the hook in its own words** and explains why. A viewer who hears only the hook and the resolution gets the answer; one who hears everything understands how it was reached.
+- **With a myth or a belief**, the hook can already say it's false: what is held back is what is true instead, and why.
+- **45 to 60 seconds**, on-screen text readable without audio, and in step with the voice.
+- **Italian details** (the counter, the cup, the moka, a gesture) belong where they help the explanation, never as decoration. No new facts: they come from the post.
 - **Tone:** warm, competent, curious. Never arrogant, never "you're wrong, Italians do it right". The rules of sections 3 and 4 still apply: habits are habits, not laws ("many Italians", "usually", "at most bars"), no "Real Italians would never…", no "like a true Italian", no clichés.
 
 ### What the routine reports
 
-Every reel states in its final summary: the **mechanism**, the **tension** of the hook, and **why** the hook and the ending should make the 25-44 target react without a direct call to action (the same text as `plan` in `reel.json`).
+Every reel states in its final summary: the **mechanism**, the **tension** and the **type** of the hook, the **curiosity** it opens and the **resolution** that answers it, and **why** the hook and the ending should make the 25-44 target react without a direct call to action (the same text as `plan` in `reel.json`).

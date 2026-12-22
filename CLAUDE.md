@@ -29,7 +29,7 @@ Full example of a valid post: `posts/example-moka/`.
 
 ## Template variant (the A/B test is over: B won)
 
-The A/B test ran from 2026-10-29 to 2026-12-11 and **B ("Film") won**: it is now the only template for new posts. **A** is the original project (`template/carousel.html`, `template/reel/`, reel rules in `REEL-ANIMATED.md`) and is no longer used for new posts; its files stay because older posts point to them. **B** lives entirely in `variant-b/`: its own carousel and reel templates, and its own reel rules (`variant-b/REEL-B.md`: a reel of 30 to 40 seconds written for the reel target of guide section 9: a hook built on a tension, an Italian scene, an open ending and **no direct call to action**). A post's reel always uses the same variant as its carousel.
+The A/B test ran from 2026-10-29 to 2026-12-11 and **B ("Film") won**: it is now the only template for new posts. **A** is the original project (`template/carousel.html`, `template/reel/`, reel rules in `REEL-ANIMATED.md`) and is no longer used for new posts; its files stay because older posts point to them. **B** lives entirely in `variant-b/`: its own carousel and reel templates, and its own reel rules (`variant-b/REEL-B.md`: a reel of 45 to 60 seconds written for the reel target of guide section 9: a hook that opens a curiosity, a clear build-up, the answer in the second-to-last scene, an open ending and **no direct call to action**). A post's reel always uses the same variant as its carousel.
 - `config.json` → `ab_test` has `"enabled": false` and `"default": "B"`, so `scripts/ab.py assign` gives **every new post B** and writes it into `carousel.json` as `"variant"`. Still run it at step 3.4. **Never choose, change or remove the variant yourself.**
 - A post that already has a variant keeps it (a rewritten or retried post): an old A post that is retried stays A.
 - `scripts/render.py` and `scripts/reel_animated/build_reel.py` read the variant and load its files and settings; `scripts/log.py` copies it into `log.json`.
@@ -96,7 +96,7 @@ and go back to step 1 with the next candidate (at most 3 attempts per run).
 1. Create the folder `posts/<today YYYY-MM-DD>-<short English slug>/`.
 2. **Plan with `ig-carousel-planner`** (draft only, see "Instagram skills"). Give it the idea translated into English, the sheet's notes, the series, the goal and the formula. Ask for the slide-by-slide outline, and map every slide to one of the guide's slide types. The plan must respect:
    - slide 1 is a promise with an open loop, never a bare title (cover title ≤ 8 words)
-   - the strongest point sits on slide 2 or 3, one point per slide, readable in 2 seconds
+   - the slides build up to an answer (guide, sections 5 and 9): each middle slide adds one real piece of the explanation, the **second-to-last slide gives the full answer** to the cover. This replaces the skill's "strongest point on slide 2 or 3". One point per slide, quick to read
    - the number of slides matches the real content (guide, section 5): never pad
    - the last slide recaps in one sentence and ends on an open thought (guide, sections 5 and 9): **no ask**, no `cta`
 3. Write `carousel.json` from the plan, in this shape (slide types and word limits are in the guide, section 5):
@@ -154,7 +154,7 @@ Use **`ig-hashtag-strategist`** (draft only) on the finished caption. Keep guide
 1. Look at **every** `slide-XX.jpg` with the Read tool: readable text, no awkward line breaks, no overlaps.
 2. Go through the guide's checklist (section 8) for the slides and the caption.
 3. **Quality gate** (this is the last check before saving and before any publishing). Reread the carousel, caption and hashtags once more with the three skills' criteria:
-   - *Carousel:* slide 1 is a promise with an open loop; the best point is early; one idea per slide; no padding; the last slide has a recap and an open thought, **no ask and no `cta`**.
+   - *Carousel:* slide 1 is a promise with an open loop; every middle slide is a needed piece of the explanation; the second-to-last slide answers the cover; one idea per slide; no padding; the last slide has a recap and an open thought, **no ask and no `cta`**.
    - *Caption:* the hook stands alone in 125 characters; one idea; an open ending line with **no direct call to action and no closing question**; no engagement bait; no AI-sounding phrasing.
    - *Hashtags:* 3–5, all on-topic, at most one broad, different from the last 3 posts.
 4. If anything is off, fix it and go back to step 4 (re-render if the slides changed). Don't go on while a point of the quality gate fails.
@@ -201,7 +201,7 @@ End the run with a short summary:
 - goal and formula chosen (e.g. "saves, IG5"), hashtag set with the size of each tag, and any skill that was not available
 - outcome: preview created / published (with link) / skipped / error (with reason)
 - reel (see `REEL-ANIMATED.md`): made / not made (reason), duration, music file used or "no music", outcome (preview / published with link / error with reason)
-- reel strategy (B posts, guide section 9): mechanism, tension of the hook and why the hook and the ending should make the 25-44 target react without a direct call to action; the spoken hook, the on-screen hook and the ending line
+- reel strategy (B posts, guide section 9): mechanism, tension and type of the hook, the curiosity it opens, the resolution, and why the hook and the ending should make the 25-44 target react without a direct call to action; the spoken hook, the on-screen hook and the ending line
 - A/B test: the last line printed by `scripts/ab_report.py` (frozen posts per variant, carousel views, reel watch time), plus any `WARNING` it printed
 - if `token_refreshed_on` in `config.json` is older than 50 days or not filled in: **"WARNING: refresh the Instagram token"**
 

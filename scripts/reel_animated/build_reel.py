@@ -18,6 +18,9 @@ Input (inside the post folder):
                     optional "title" in a scene: a spoken title, followed by a title_pause
                     optional "screen" in a scene (cover and closing slide only): on-screen
                     text that replaces the slide's title/subtitle/body in the reel only
+                    (on a text slide: body/highlight)
+                    optional "cues": phrases of "say", one per on-screen element after the
+                    first: the element appears when the voice reaches the phrase
                     optional "plan": the reel strategy (mechanism, tension, why), see
                     guide/style-guide.md section 9; variant B requires it
 
@@ -96,6 +99,10 @@ CFG = {
     },
     # reel strategy (guide, section 9). Off for variant A; variant B turns them on in variant.json
     "require_plan": False,           # reel.json must have "plan": mechanism, tension, why
+    "require_arc": False,            # plan must also have hook_type, curiosity, build_up, resolution
+    "require_cues": False,           # every scene needs "cues" for the elements after the first
+    "min_read_seconds": 2.0,         # time the last cued element stays on screen
+    "min_middle_scene_words": 0,     # shortest scene between the first and the last
     "mechanisms": [],                # allowed values of plan.mechanism
     "tensions": [],                  # allowed values of plan.tension
     "require_screen_hook": False,    # scene 1 must have "screen": {"title": <hook on screen>}
@@ -107,7 +114,7 @@ CFG = {
     **CONFIG.get("reel_animated", {}),
 }
 # on-screen fields a scene may replace in the reel only (the carousel never changes)
-SCREEN_FIELDS = {"cover": ("title", "subtitle"), "closing": ("title", "body")}
+SCREEN_FIELDS = {"cover": ("title", "subtitle"), "closing": ("title", "body"), "text": ("body", "highlight")}
 PROFILE = None   # the post's variant profile (scripts/ab.py), set in main()
 
 
@@ -242,6 +249,19 @@ def check_strategy(reel, slides, scenes):
         if len(str(plan.get("why", "")).split()) < 8:
             errors.append("reel.json -> plan.why: say in one or two sentences why the hook and the ending "
                           "should make the 25-44 target react without a direct call to action.")
+        if CFG["require_arc"]:
+            if not str(plan.get("hook_type", "")).strip():
+                errors.append("reel.json -> plan.hook_type: say what kind of hook it is (question, unexpected fact, myth...).")
+            for key, what in (("curiosity", "what the viewer wants to find out after the hook"),
+                              ("resolution", "the answer, said in the second-to-last scene")):
+                if words(plan.get(key)) < 5:
+                    errors.append(f"reel.json -> plan.{key}: write {what}, in one sentence.")
+            if len(scenes) < 5:
+                errors.append(f"The reel has {len(scenes)} scenes: it needs at least 5 (hook, 2 of build-up, resolution, ending).")
+            steps = plan.get("build_up")
+            if not isinstance(steps, list) or len(steps) != max(len(scenes) - 3, 0) or not all(words(x) >= 4 for x in steps):
+                errors.append(f"reel.json -> plan.build_up: a list of {max(len(scenes) - 3, 0)} lines, one per scene from "
+                              "scene 2 to the third-to-last: what it explains and why the resolution needs it.")
     texts = []
     for i, sc in enumerate(scenes, 1):
         texts.append((f"Scene {i}", f"{sc.get('title') or ''} {sc.get('say') or ''}"))
@@ -256,7 +276,7 @@ def check_strategy(reel, slides, scenes):
         for k, v in screen.items():
             if k not in allowed:
                 errors.append(f"Scene {i}: 'screen.{k}' is not allowed on a '{stype}' slide "
-                              f"(allowed: {', '.join(allowed) or 'none, only the cover and the closing slide'}).")
+                              f"(allowed: {', '.join(allowed) or 'none, only the cover, text and closing slides'}).")
             elif k == "title" and not str(v).strip():
                 errors.append(f"Scene {i}: 'screen.title' can't be empty (leave it out to keep the slide's title).")
             elif EMOJI.search(str(v)):
@@ -336,6 +356,8 @@ def load_inputs(folder):
             errors.append(f"Scene {i}: empty 'say'.")
         if n > CFG["max_scene_words"]:
             errors.append(f"Scene {i}: {n} words, max {CFG['max_scene_words']}.")
+        if 1 < i < len(scenes) and n < CFG["min_middle_scene_words"]:
+            errors.append(f"Scene {i}: {n} words, min {CFG['min_middle_scene_words']}: too short to explain its point.")
         sentences = re.split(r"(?<=[.!?])\s+", say)
         if i == 1 and CFG["hook_max_words"] and words(sentences[0]) > CFG["hook_max_words"]:
             errors.append(f"Scene 1: the hook \"{sentences[0]}\" has {words(sentences[0])} words, max {CFG['hook_max_words']}.")
@@ -362,6 +384,70 @@ def load_inputs(folder):
         title, say = str(s.get("title", "") or "").strip(), str(s["say"]).strip()
         texts.append((title, say) if title and i > 0 else say)
     return carousel, texts
+
+
+# ── cues: on-screen elements in step with the voice ──────────────────
+def speech_weight(text):
+    """Rough speaking time of a text: its letters, plus the pauses of the punctuation."""
+    t = str(text)
+    return (len(re.findall(r"[^\W_]", t)) + 1.0 * len(re.findall(r"\s", t))
+            + 3 * len(re.findall(r"[,;:]", t)) + 7 * len(re.findall(r"[.!?](?=\s|$)", t)))
+
+
+def cue_shares(folder, items):
+    """For each scene, the share of the narration (0-1) spoken before each cue, or None
+    without cues. Raises ContentError if a cue is missing, unknown or out of order."""
+    reel = json.loads((folder / "reel.json").read_text(encoding="utf-8"))
+    out, errors = [], []
+    for i, sc in enumerate(reel["scenes"], 1):
+        cues, need = sc.get("cues"), items[i - 1] - 1
+        if cues is None and not (CFG["require_cues"] and need > 0):
+            out.append(None)
+            continue
+        cues = cues or []
+        if not isinstance(cues, list) or len(cues) != need:
+            errors.append(f"Scene {i}: \"cues\" must be a list of {need} phrases copied from \"say\", one per element "
+                          "that appears after the first, in order.")
+            out.append(None)
+            continue
+        title = str(sc.get("title", "") or "").strip()
+        full = f"{title} {str(sc['say']).strip()}".strip()
+        pos, shares = 0, []
+        for c in cues:
+            at = full.lower().find(str(c).strip().lower(), pos) if str(c).strip() else -1
+            if at < 0:
+                errors.append(f"Scene {i}: the cue \"{c}\" is not in \"say\" (or not in this order): copy it exactly.")
+                break
+            shares.append(speech_weight(full[:at]) / max(speech_weight(full), 1e-6))
+            pos = at + len(str(c).strip())
+        out.append(shares)
+    if errors:
+        raise ContentError("\n".join(errors))
+    return out
+
+
+def apply_cues(scenes, shares):
+    """Turns the shares into "times" (seconds from the start of the scene, one per element)."""
+    errors = []
+    for i, (sc, sh) in enumerate(zip(scenes, shares), 1):
+        if not sh:
+            continue
+        times = [sc["first"]]
+        for s in sh:
+            # 0.15 s early, so the element is already readable when its word is heard
+            times.append(round(max(times[-1] + 0.3, LEAD + s * sc["voice_dur"] - 0.15), 3))
+        sc["times"] = times
+        left = sc["dur"] - times[-1]
+        if left < CFG["min_read_seconds"]:
+            errors.append(f"Scene {i}: the last element stays on screen {left:.1f}s, min {CFG['min_read_seconds']:.1f}s: "
+                          "use an earlier cue or say more after it.")
+    if errors:
+        raise ContentError("\n".join(errors))
+
+
+def item_time(sc, j):
+    """When element j of a scene appears, in seconds from the start of the scene."""
+    return sc["times"][j] if sc.get("times") else sc["first"] + j * sc["step"]
 
 
 # ── 2. voice ─────────────────────────────────────────────────────────
@@ -748,10 +834,10 @@ def build_audio(voices, scenes, items, total, speed, music, music_meta, out_wav)
             place_peak(sfx_bus, pick(sfx["whoosh"], i - 1), sc["start"], 0.75)
             place_peak(sfx_bus, pick(sfx["hit"], i - 1), sc["start"], 0.8)
         for j in range(1, items[i]):
-            place_peak(sfx_bus, pick(sfx["tick"], k), sc["start"] + sc["first"] + j * sc["step"], 0.28)
+            place_peak(sfx_bus, pick(sfx["tick"], k), sc["start"] + item_time(sc, j), 0.28)
             k += 1
     last = scenes[-1]
-    place_peak(sfx_bus, sfx["ding"][0], last["start"] + last["first"] + max(items[-1] - 1, 0) * last["step"], 0.55)
+    place_peak(sfx_bus, sfx["ding"][0], last["start"] + item_time(last, max(items[-1] - 1, 0)), 0.55)
 
     # music: loop if needed, level, fade, duck under the voice
     mus_bus = np.zeros((n, 2), dtype=np.float32)
@@ -876,7 +962,7 @@ def check_layout_and_frames(workdir, scenes, chrome):
         problems += [f"page error: {e}" for e in errors]
         for i, sc in enumerate(scenes, 1):
             # the moment every element of the slide is on screen (after the last reveal)
-            t = sc["start"] + min(sc["dur"] * 0.9, sc["first"] + max(sc.get("items", 1) - 1, 0) * sc["step"] + 1.0)
+            t = sc["start"] + min(sc["dur"] * 0.9, item_time(sc, max(sc.get("items", 1) - 1, 0)) + 1.0)
             page.evaluate("t => { window.__timelines.main.seek(t); }", t)   # (never return the timeline: it is not serializable)
             page.screenshot(path=str(frames / f"scene-{i:02d}.jpg"), type="jpeg", quality=80)
         browser.close()
@@ -943,7 +1029,9 @@ def main():
         use_variant(json.loads(cj.read_text(encoding="utf-8")))
         carousel, texts = load_inputs(folder)
         items = [reveal_count(s) for s in carousel["slides"]]
+        shares = cue_shares(folder, items)
         voices, speed, scenes, total = plan_timing(texts, work, items)
+        apply_cues(scenes, shares)
         log(f"Timing OK: {total:.1f}s, {len(scenes)} scenes, voice speed {speed:.2f}x")
 
         music, music_meta = pick_music()
