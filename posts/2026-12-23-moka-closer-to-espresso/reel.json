@@ -1,0 +1,76 @@
+{
+  "plan": {
+    "mechanism": "practical utility",
+    "tension": "travel memory",
+    "hook_type": "surprising limit",
+    "curiosity": "If a moka can't make espresso, what can bring its coffee closer to the one from Italy?",
+    "build_up": [
+      "The gap is pressure: about nine bar in a machine, a fraction of that in a moka, so the tricks have to work on something else.",
+      "An even bed makes the water touch all the coffee, which is the first thing you can control without pressure.",
+      "A paper filter slows the water a little and holds back fine particles, so the cup is cleaner.",
+      "Low heat and stopping at the pale stream keep the bitter part out of the cup."
+    ],
+    "resolution": "The tricks don't add pressure: they make the water cross all the coffee evenly and stop before the bitter part, so the cup is strong, clean and less bitter, just without crema.",
+    "why": "Whoever came home from Italy missing that espresso recognizes the hook at once and gets three things to try in their own kitchen, worth keeping for the next morning; the ending turns the moka into a small character that asks for attention, so people think of their own pot and the person they share it with, without being asked."
+  },
+  "scenes": [
+    {
+      "say": "Your moh-ka can't make the espresso you drank in Italy. But three small tricks bring it closer.",
+      "screen": {
+        "title": "Your moka can't make the espresso you drank in Italy.",
+        "subtitle": ""
+      }
+    },
+    {
+      "say": "The problem is pressure. An espresso machine pushes water at about nine bar, and a moh-ka reaches only a fraction.",
+      "cues": [
+        "about nine bar",
+        "a moh-ka reaches"
+      ]
+    },
+    {
+      "say": "So first, make the coffee bed even. Break up clumps and level it, because water takes the easiest way through. Just don't press the coffee down.",
+      "cues": [
+        "Break up",
+        "Just don't press"
+      ],
+      "screen": {
+        "body": "Break up the clumps and level the coffee with a finger. Water takes the easiest way through, so gaps leave some coffee barely touched."
+      }
+    },
+    {
+      "say": "Second, stick a wet paper filter under the top chamber. It slows the water a little and holds back fine particles.",
+      "cues": [
+        "a wet paper filter"
+      ],
+      "screen": {
+        "highlight": ""
+      }
+    },
+    {
+      "say": "Third, keep the flame low, because high heat turns coffee bitter. Leave the lid open, and take it off when the stream turns pale.",
+      "cues": [
+        "keep the flame",
+        "Leave the lid",
+        "take it off"
+      ]
+    },
+    {
+      "say": "None of this adds pressure. It helps water cross all the coffee evenly, and stop before the bitter part. That's why the cup gets closer to espresso: strong, clean, less bitter.",
+      "cues": [
+        "It helps water",
+        "That's why"
+      ]
+    },
+    {
+      "say": "Maybe the moh-ka never wanted to be an espresso. It just wanted a little attention.",
+      "cues": [
+        "It just wanted"
+      ],
+      "screen": {
+        "title": "Maybe the moka never wanted to be an espresso.",
+        "body": "It just wanted a little attention."
+      }
+    }
+  ]
+}

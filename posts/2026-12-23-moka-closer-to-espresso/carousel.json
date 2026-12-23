@@ -1,0 +1,13 @@
+{
+  "variant": "B",
+  "series": "Inside the cup",
+  "slides": [
+    { "type": "cover", "kicker": "Moka pot", "title": "Three tricks for a moka closer to espresso", "subtitle": "It can't become espresso. The gap gets smaller anyway." },
+    { "type": "number", "title": "What a moka can't do", "number": "9", "unit": "bar", "caption": "Espresso machines push water through coffee at about 9 bar. A moka, the stovetop pot, reaches only a fraction of that." },
+    { "type": "text", "title": "Trick 1: an even bed", "body": "Break up the clumps and level the coffee with a finger. Water takes the easiest way through, so gaps leave some coffee barely touched. Don't press: in a moka, too much resistance can be unsafe.", "highlight": "Level it, don't press it." },
+    { "type": "text", "title": "Trick 2: a paper filter", "body": "Cut a paper filter to size, wet it, and stick it under the top chamber. It holds back fine particles and slows the water a little. The cup is cleaner, with a bit less body.", "highlight": "Try it with and without." },
+    { "type": "steps", "title": "Trick 3: gentle heat", "steps": ["Keep the flame low: high heat turns coffee bitter", "Leave the lid open and watch the stream", "Take it off when the stream turns pale"] },
+    { "type": "text", "title": "Why the cup gets closer", "body": "No trick adds pressure. Together, they help water cross all the coffee evenly and stop before the bitter part. You get a strong, clean, less bitter cup, without crema, the golden foam on an espresso.", "highlight": "Less pressure, more control." },
+    { "type": "closing", "title": "Same pot, same stove, a better cup", "body": "Maybe the moka never wanted to be an espresso. It just wanted a little more attention." }
+  ]
+}

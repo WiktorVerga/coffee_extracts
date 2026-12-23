@@ -1,0 +1,121 @@
+{
+  "duration": 55.97,
+  "size_mb": 14.42,
+  "voice": "af_heart",
+  "voice_speed": 1.0,
+  "music": {
+    "file": "Satie - Gymnopédie No1.mp3",
+    "start": 5,
+    "gain_db": -6
+  },
+  "scenes": [
+    {
+      "start": 0.0,
+      "dur": 5.775,
+      "first": 0.0,
+      "step": 3.0,
+      "items": 1,
+      "voice_start": 0.12,
+      "voice_dur": 5.205
+    },
+    {
+      "start": 5.775,
+      "dur": 7.567,
+      "first": 0.06,
+      "step": 2.649,
+      "items": 3,
+      "voice_start": 5.895,
+      "voice_dur": 6.997,
+      "times": [
+        0.06,
+        3.661,
+        4.873
+      ]
+    },
+    {
+      "start": 13.343,
+      "dur": 9.21,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 13.463,
+      "voice_dur": 8.64,
+      "times": [
+        0.06,
+        2.274,
+        6.62
+      ]
+    },
+    {
+      "start": 22.553,
+      "dur": 7.226,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 22.673,
+      "voice_dur": 6.656,
+      "times": [
+        0.06,
+        0.802
+      ]
+    },
+    {
+      "start": 29.779,
+      "dur": 8.186,
+      "first": 0.06,
+      "step": 1.91,
+      "items": 4,
+      "voice_start": 29.899,
+      "voice_dur": 7.616,
+      "times": [
+        0.06,
+        0.436,
+        3.908,
+        5.255
+      ]
+    },
+    {
+      "start": 37.965,
+      "dur": 11.215,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 38.085,
+      "voice_dur": 10.645,
+      "times": [
+        0.06,
+        1.771,
+        6.272
+      ]
+    },
+    {
+      "start": 49.18,
+      "dur": 6.763,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 49.3,
+      "voice_dur": 4.843,
+      "times": [
+        0.06,
+        2.752
+      ]
+    }
+  ],
+  "hyperframes": "0.8.137",
+  "variant": "B",
+  "plan": {
+    "mechanism": "practical utility",
+    "tension": "travel memory",
+    "hook_type": "surprising limit",
+    "curiosity": "If a moka can't make espresso, what can bring its coffee closer to the one from Italy?",
+    "build_up": [
+      "The gap is pressure: about nine bar in a machine, a fraction of that in a moka, so the tricks have to work on something else.",
+      "An even bed makes the water touch all the coffee, which is the first thing you can control without pressure.",
+      "A paper filter slows the water a little and holds back fine particles, so the cup is cleaner.",
+      "Low heat and stopping at the pale stream keep the bitter part out of the cup."
+    ],
+    "resolution": "The tricks don't add pressure: they make the water cross all the coffee evenly and stop before the bitter part, so the cup is strong, clean and less bitter, just without crema.",
+    "why": "Whoever came home from Italy missing that espresso recognizes the hook at once and gets three things to try in their own kitchen, worth keeping for the next morning; the ending turns the moka into a small character that asks for attention, so people think of their own pot and the person they share it with, without being asked."
+  }
+}
