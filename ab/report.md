@@ -1,6 +1,6 @@
 # Test A/B: variante A (originale) contro B (Film)
 
-Aggiornato: 2026-12-21 19:48 · test spento dal 2026-10-29 · numeri congelati a 7 giorni dalla pubblicazione.
+Aggiornato: 2026-12-23 19:48 · test spento dal 2026-10-29 · numeri congelati a 7 giorni dalla pubblicazione.
 
 Metriche principali: **visualizzazioni e like** del carosello e del reel, e per il reel il **tempo medio di visione**. Le altre metriche sono in fondo, solo come contesto.
 
@@ -36,10 +36,11 @@ Tendenze (medie dei post congelati):
 
 | Data | ID | Variante | Serie | Carosello: visual. | Carosello: like | Reel: visual. | Reel: like | Reel: visione media | Stato |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-21 | 39 | B | One word | 3 | 0 | 0 | 0 | – | in corso (0 gg) |
-| 2026-12-19 | 38 | B | One word | 56 | 4 | 126 | 5 | 5.0 s | in corso (2.2 gg) |
-| 2026-12-18 | 40 | B | Myth or fact | 37 | 5 | 131 | 4 | 6.0 s | in corso (3 gg) |
-| 2026-12-16 | 36 | B | One word | 60 | 3 | 528 | 19 | 7.8 s | in corso (5 gg) |
+| 2026-12-23 | 43 | B | Inside the cup | 0 | 0 | – | – | – | in corso (0 gg) |
+| 2026-12-21 | 39 | B | One word | 63 | 3 | 147 | 3 | 9.2 s | in corso (2 gg) |
+| 2026-12-19 | 38 | B | One word | 58 | 4 | 127 | 5 | 4.9 s | in corso (4.2 gg) |
+| 2026-12-18 | 40 | B | Myth or fact | 41 | 5 | 133 | 4 | 5.8 s | in corso (5 gg) |
+| 2026-12-16 | 36 | B | One word | 65 | 3 | 530 | 19 | 7.8 s | in corso (7 gg) |
 | 2026-12-14 | 37 | B | Side by side | 76 | 2 | 152 | 7 | 4.7 s | congelato |
 | 2026-12-11 | 34 | B | One word | 96 | 7 | 1.790 | 74 | 17.6 s | congelato |
 | 2026-12-09 | 32 | B | One word | 77 | 6 | 182 | 10 | 6.6 s | congelato |
@@ -60,7 +61,7 @@ Tendenze (medie dei post congelati):
 | 2026-11-02 | 13 | A | Common mistake | 57 | 3 | 66 | 9 | 4.8 s | congelato |
 | 2026-10-30 | 12 | B | One word | 62 | 3 | 53 | 4 | 5.2 s | congelato |
 
-In attesa dei 7 giorni: ID 36 (B), ID 40 (B), ID 38 (B), ID 39 (B).
+In attesa dei 7 giorni: ID 36 (B), ID 40 (B), ID 38 (B), ID 39 (B), ID 43 (B).
 
 ## Altre metriche (contesto)
 
