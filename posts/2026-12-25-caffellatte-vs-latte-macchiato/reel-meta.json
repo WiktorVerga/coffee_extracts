@@ -1,0 +1,107 @@
+{
+  "duration": 55.7,
+  "size_mb": 14.36,
+  "voice": "af_heart",
+  "voice_speed": 1.0,
+  "music": {
+    "file": "Chris Isaak - Wicked Game.mp3",
+    "start": 0,
+    "gain_db": -6
+  },
+  "scenes": [
+    {
+      "start": 0.0,
+      "dur": 6.245,
+      "first": 0.0,
+      "step": 3.0,
+      "items": 1,
+      "voice_start": 0.12,
+      "voice_dur": 5.675
+    },
+    {
+      "start": 6.245,
+      "dur": 11.514,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 6.365,
+      "voice_dur": 10.944,
+      "times": [
+        0.06,
+        1.662,
+        8.827
+      ]
+    },
+    {
+      "start": 17.759,
+      "dur": 9.658,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 17.879,
+      "voice_dur": 9.088,
+      "times": [
+        0.06,
+        2.299,
+        5.82
+      ]
+    },
+    {
+      "start": 27.417,
+      "dur": 10.362,
+      "first": 0.06,
+      "step": 2.418,
+      "items": 4,
+      "voice_start": 27.537,
+      "voice_dur": 9.792,
+      "times": [
+        0.06,
+        2.458,
+        5.316,
+        7.327
+      ]
+    },
+    {
+      "start": 37.779,
+      "dur": 10.767,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 37.899,
+      "voice_dur": 10.197,
+      "times": [
+        0.06,
+        2.249,
+        7.148
+      ]
+    },
+    {
+      "start": 48.546,
+      "dur": 7.125,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 48.666,
+      "voice_dur": 5.205,
+      "times": [
+        0.06,
+        2.071
+      ]
+    }
+  ],
+  "hyperframes": "0.8.137",
+  "variant": "B",
+  "plan": {
+    "mechanism": "personal memory",
+    "tension": "unnoticed Italian detail",
+    "hook_type": "apparent contradiction",
+    "curiosity": "If caffellatte and latte macchiato have the same two ingredients, why does Italy treat them as two drinks?",
+    "build_up": [
+      "Caffellatte names coffee and milk together and is usually a home breakfast in one cup, so the two ingredients count equally.",
+      "Macchiato means stained, so the second name describes milk with a mark on it, not a pair of ingredients.",
+      "The pour shows where the mark comes from: milk first, then a little espresso, which often stays visible as a layer."
+    ],
+    "resolution": "In a caffellatte coffee and milk are mixed together, while a latte macchiato is mostly milk, stained by a little espresso.",
+    "why": "Anyone who read both names on an Italian menu and picked one at random recognizes the moment and stays for the difference; the ending sets a half-asleep kitchen next to a bar glass, so people think of their own Italian mornings and who was there, without being asked."
+  }
+}

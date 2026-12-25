@@ -1,0 +1,12 @@
+{
+  "variant": "B",
+  "series": "One word",
+  "slides": [
+    { "type": "cover", "kicker": "Coffee words", "title": "Same coffee, same milk, two different drinks", "subtitle": "Why Italy has both a caffellatte and a latte macchiato." },
+    { "type": "text", "title": "Clue 1: the home kitchen", "body": "Caffellatte comes from caffè e latte, coffee and milk. In Italy it's usually a breakfast made at home: coffee from the moka, the stovetop pot, and hot milk, together in one cup.", "highlight": "The name lists two equal parts." },
+    { "type": "text", "title": "Clue 2: the word macchiato", "body": "Latte means milk, and macchiato means stained or marked. So this name doesn't list two ingredients side by side. It describes milk that something has left a mark on.", "highlight": "Latte macchiato = stained milk" },
+    { "type": "steps", "title": "Clue 3: how it's poured", "steps": ["Steamed milk goes into a tall glass first", "A little espresso is poured in after the milk", "The coffee often settles in a visible layer"] },
+    { "type": "compare", "title": "Mixed, or just stained", "left": { "label": "Caffellatte", "points": ["Coffee and milk, mixed together", "Usually little or no foam", "Often breakfast at home"] }, "right": { "label": "Latte macchiato", "points": ["Mostly milk, stained by espresso", "Often layered, with foam", "Usually in a tall glass"] } },
+    { "type": "closing", "title": "One is mixed. The other is stained.", "body": "One is poured at home, half asleep. The other arrives in a glass, from someone already awake." }
+  ]
+}

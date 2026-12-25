@@ -1,0 +1,30 @@
+{
+  "plan": {
+    "mechanism": "personal memory",
+    "tension": "unnoticed Italian detail",
+    "hook_type": "apparent contradiction",
+    "curiosity": "If caffellatte and latte macchiato have the same two ingredients, why does Italy treat them as two drinks?",
+    "build_up": [
+      "Caffellatte names coffee and milk together and is usually a home breakfast in one cup, so the two ingredients count equally.",
+      "Macchiato means stained, so the second name describes milk with a mark on it, not a pair of ingredients.",
+      "The pour shows where the mark comes from: milk first, then a little espresso, which often stays visible as a layer."
+    ],
+    "resolution": "In a caffellatte coffee and milk are mixed together, while a latte macchiato is mostly milk, stained by a little espresso.",
+    "why": "Anyone who read both names on an Italian menu and picked one at random recognizes the moment and stays for the difference; the ending sets a half-asleep kitchen next to a bar glass, so people think of their own Italian mornings and who was there, without being asked."
+  },
+  "scenes": [
+    { "say": "Two Italian drinks have the same coffee and the same milk. Yet Italy gives them two different names.",
+      "screen": { "title": "Same coffee, same milk. Why two names in Italy?", "subtitle": "" } },
+    { "say": "The first is caf-feh-laht-teh, which simply means coffee and milk. It's usually breakfast at home, with moh-ka coffee and hot milk in one cup. So the name lists two equal parts.",
+      "cues": ["which simply means", "the name lists"] },
+    { "say": "The second is laht-teh mak-kee-ah-toh. Laht-teh means milk, and mak-kee-ah-toh means stained. So this name describes milk that something has marked.",
+      "cues": ["Laht-teh means milk", "this name describes"] },
+    { "say": "The pour shows you what leaves the mark. Steamed milk goes into a tall glass first. Then a little espresso is poured in, and it often settles in a layer you can see.",
+      "cues": ["Steamed milk goes", "a little espresso", "it often settles"] },
+    { "say": "So that's why there are two names. In a caf-feh-laht-teh, coffee and milk are mixed together. A laht-teh mak-kee-ah-toh is mostly milk, stained by a little espresso.",
+      "cues": ["In a caf-feh-laht-teh", "is mostly milk"] },
+    { "say": "One is poured at home, half asleep. The other arrives in a glass, from someone already awake.",
+      "cues": ["The other arrives"],
+      "screen": { "title": "One is poured at home, half asleep.", "body": "The other arrives in a glass, from someone already awake." } }
+  ]
+}
