@@ -1,0 +1,73 @@
+{
+  "plan": {
+    "mechanism": "unwritten rules",
+    "tension": "rule broken without knowing",
+    "hook_type": "small everyday mistake with a hidden reason",
+    "curiosity": "Why does Italian write espresso without the x that so many people use?",
+    "build_up": [
+      "Italian only accepts the spelling with an s, while some English dictionaries list expresso too: the x is a matter of language, not of coffee.",
+      "The x feels natural because of the English word express and the French and Portuguese spellings, so it comes from outside Italy.",
+      "The traditional Italian alphabet has no x, so the letter mostly appears in borrowed words.",
+      "Where other languages have an x, Italian often has an s, as in silofono and ansioso: the pattern the answer needs."
+    ],
+    "resolution": "Espresso goes back to the Latin verb exprimere, which had an x; Italian turned it into esprimere, with an s, and espresso comes from that verb.",
+    "why": "Many people who ordered in Italy have said or written expresso, so they recognize themselves in the hook without feeling blamed and stay to learn the reason; the ending turns one letter into a thought about the history inside everyday words, which people pass on to whoever says it with an x."
+  },
+  "scenes": [
+    {
+      "say": "You may have ordered an expresso in Italy without noticing the x. Italian leaves it out, for a reason.",
+      "screen": {
+        "title": "You may have ordered an “expresso” in Italy.",
+        "subtitle": "Italian leaves the x out, for a reason."
+      },
+      "cues": [
+        "Italian leaves"
+      ]
+    },
+    {
+      "say": "Only the spelling with an s is Italian. Some English dictionaries list the other as a variant, so it's easy to pick up.",
+      "cues": [
+        "Only the",
+        "Some English"
+      ]
+    },
+    {
+      "say": "The first clue is where the x comes from. English has the word express, and French and Portuguese often use an x too.",
+      "cues": [
+        "English has",
+        "French and"
+      ]
+    },
+    {
+      "say": "The second clue is the alphabet. The traditional Italian one has twenty-one letters, without x. You mostly see it in borrowed words, like taxi.",
+      "cues": [
+        "The traditional",
+        "You mostly"
+      ]
+    },
+    {
+      "say": "So look at what happens to that x. The English words xylophone and anxious become see-loh-foh-noh and ahn-see-oh-zoh, with an s.",
+      "cues": [
+        "The English words",
+        "see-loh-foh-noh"
+      ]
+    },
+    {
+      "say": "Espresso changed the same way. It goes back to a Latin verb with an x, meaning to press out. Italian turned that x into an s, and espresso kept it.",
+      "cues": [
+        "It goes back",
+        "Italian turned"
+      ]
+    },
+    {
+      "say": "Some words carry their whole history in one small letter, even at a noisy bar counter.",
+      "cues": [
+        "even at"
+      ],
+      "screen": {
+        "title": "Some words carry their whole history in one small letter.",
+        "body": "Even at a noisy bar counter."
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "duration": 56.5,
+  "size_mb": 14.49,
+  "voice": "af_heart",
+  "voice_speed": 1.0,
+  "music": {
+    "file": "Satie - Gymnopédie No1.mp3",
+    "start": 5,
+    "gain_db": -6
+  },
+  "scenes": [
+    {
+      "start": 0.0,
+      "dur": 6.394,
+      "first": 0.0,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 0.12,
+      "voice_dur": 5.824,
+      "times": [
+        0.0,
+        3.585
+      ]
+    },
+    {
+      "start": 6.394,
+      "dur": 7.61,
+      "first": 0.06,
+      "step": 2.663,
+      "items": 3,
+      "voice_start": 6.514,
+      "voice_dur": 7.04,
+      "times": [
+        0.06,
+        0.36,
+        2.423
+      ]
+    },
+    {
+      "start": 14.004,
+      "dur": 7.738,
+      "first": 0.06,
+      "step": 2.708,
+      "items": 3,
+      "voice_start": 14.124,
+      "voice_dur": 7.168,
+      "times": [
+        0.06,
+        2.596,
+        4.566
+      ]
+    },
+    {
+      "start": 21.742,
+      "dur": 9.423,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 21.862,
+      "voice_dur": 8.853,
+      "times": [
+        0.06,
+        2.075,
+        5.854
+      ]
+    },
+    {
+      "start": 31.165,
+      "dur": 8.442,
+      "first": 0.06,
+      "step": 2.955,
+      "items": 3,
+      "voice_start": 31.285,
+      "voice_dur": 7.872,
+      "times": [
+        0.06,
+        2.343,
+        5.064
+      ]
+    },
+    {
+      "start": 39.607,
+      "dur": 9.978,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 39.727,
+      "voice_dur": 9.408,
+      "times": [
+        0.06,
+        2.03,
+        5.927
+      ]
+    },
+    {
+      "start": 49.585,
+      "dur": 6.912,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 49.705,
+      "voice_dur": 4.992,
+      "times": [
+        0.06,
+        3.156
+      ]
+    }
+  ],
+  "hyperframes": "0.8.137",
+  "variant": "B",
+  "plan": {
+    "mechanism": "unwritten rules",
+    "tension": "rule broken without knowing",
+    "hook_type": "small everyday mistake with a hidden reason",
+    "curiosity": "Why does Italian write espresso without the x that so many people use?",
+    "build_up": [
+      "Italian only accepts the spelling with an s, while some English dictionaries list expresso too: the x is a matter of language, not of coffee.",
+      "The x feels natural because of the English word express and the French and Portuguese spellings, so it comes from outside Italy.",
+      "The traditional Italian alphabet has no x, so the letter mostly appears in borrowed words.",
+      "Where other languages have an x, Italian often has an s, as in silofono and ansioso: the pattern the answer needs."
+    ],
+    "resolution": "Espresso goes back to the Latin verb exprimere, which had an x; Italian turned it into esprimere, with an s, and espresso comes from that verb.",
+    "why": "Many people who ordered in Italy have said or written expresso, so they recognize themselves in the hook without feeling blamed and stay to learn the reason; the ending turns one letter into a thought about the history inside everyday words, which people pass on to whoever says it with an x."
+  }
+}

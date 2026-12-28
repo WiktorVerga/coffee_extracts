@@ -1,0 +1,13 @@
+{
+  "variant": "B",
+  "series": "Common mistake",
+  "slides": [
+    { "type": "cover", "kicker": "Common mistake", "title": "Why Italy writes espresso without an x", "subtitle": "One missing letter, and the Italian habit behind it." },
+    { "type": "myth", "myth": "Espresso and expresso are both Italian spellings.", "verdict": "false", "truth": "In Italian it's espresso, with an s. Some English dictionaries do list expresso as a less common variant, so it's an easy one to pick up." },
+    { "type": "text", "title": "Clue 1: a borrowed x", "body": "English already has the word express, so expresso looks familiar. French and Portuguese often spell the coffee with an x too. You may have seen it on a menu long before landing in Italy.", "highlight": "Familiar, just not Italian." },
+    { "type": "text", "title": "Clue 2: x is a guest letter", "body": "The traditional Italian alphabet has 21 letters, and x isn't one of them. You'll still see it in Italy, mostly in words borrowed from other languages, like taxi.", "highlight": "21 letters, and no x" },
+    { "type": "compare", "title": "Clue 3: x often becomes s", "left": { "label": "English", "points": ["Xylophone", "Anxious", "Taxi"] }, "right": { "label": "Italian", "points": ["Silofono", "Ansioso", "Taxi, but also tassì"] } },
+    { "type": "text", "title": "So where did the x go?", "body": "Espresso goes back to a Latin verb that did have an x: exprimere, to press out. In Italian that verb became esprimere, with an s. Espresso comes from it, and kept the s.", "highlight": "exprimere → esprimere" },
+    { "type": "closing", "title": "The x stayed behind in Latin.", "body": "Some words carry their whole history in one small letter, even at a noisy bar counter." }
+  ]
+}
