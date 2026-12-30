@@ -1,0 +1,121 @@
+{
+  "duration": 57.9,
+  "size_mb": 14.83,
+  "voice": "af_heart",
+  "voice_speed": 1.0,
+  "music": {
+    "file": "Chris Isaak - Wicked Game.mp3",
+    "start": 0,
+    "gain_db": -6
+  },
+  "scenes": [
+    {
+      "start": 0.0,
+      "dur": 5.839,
+      "first": 0.0,
+      "step": 3.0,
+      "items": 1,
+      "voice_start": 0.12,
+      "voice_dur": 5.269
+    },
+    {
+      "start": 5.839,
+      "dur": 9.146,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 5.959,
+      "voice_dur": 8.576,
+      "times": [
+        0.06,
+        1.958,
+        5.536
+      ]
+    },
+    {
+      "start": 14.985,
+      "dur": 8.613,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 15.105,
+      "voice_dur": 8.043,
+      "times": [
+        0.06,
+        0.919,
+        5.165
+      ]
+    },
+    {
+      "start": 23.598,
+      "dur": 7.994,
+      "first": 0.06,
+      "step": 2.798,
+      "items": 3,
+      "voice_start": 23.718,
+      "voice_dur": 7.424,
+      "times": [
+        0.06,
+        1.943,
+        3.396
+      ]
+    },
+    {
+      "start": 31.592,
+      "dur": 9.402,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 31.712,
+      "voice_dur": 8.832,
+      "times": [
+        0.06,
+        2.279,
+        5.223
+      ]
+    },
+    {
+      "start": 40.994,
+      "dur": 10.618,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 41.114,
+      "voice_dur": 10.048,
+      "times": [
+        0.06,
+        0.778,
+        6.726
+      ]
+    },
+    {
+      "start": 51.612,
+      "dur": 6.272,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 51.732,
+      "voice_dur": 4.352,
+      "times": [
+        0.06,
+        1.488
+      ]
+    }
+  ],
+  "hyperframes": "0.8.137",
+  "variant": "B",
+  "plan": {
+    "mechanism": "unwritten rules",
+    "tension": "tourist vs local",
+    "hook_type": "false friend: a familiar word that means something else",
+    "curiosity": "Why doesn't the word mocha make Italians think of chocolate?",
+    "build_up": [
+      "Mocha and moka sound the same but name two things, a chocolate drink and a stovetop coffee maker: this is where the misunderstanding starts.",
+      "The word comes from Mokha, a coffee port in Yemen, so it first named a coffee with no chocolate in it.",
+      "Chocolate joined the word later, for reasons still debated, so the chocolate meaning is an addition and not the root.",
+      "Italian bars do serve espresso with cocoa, but under a different name, so the word mocha isn't needed there."
+    ],
+    "resolution": "Mocha is a chocolate latte named after a coffee port; in Italy the same sound brings to mind the moka pot, and the coffee with cocoa is called marocchino.",
+    "why": "Many people who travel in Italy order with words from their coffee shop at home, so the hook brings back a moment they may have lived without blaming them; the ending turns a small mix-up into a thought about words that travel, easy to pass on to whoever was at that counter."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "plan": {
+    "mechanism": "unwritten rules",
+    "tension": "tourist vs local",
+    "hook_type": "false friend: a familiar word that means something else",
+    "curiosity": "Why doesn't the word mocha make Italians think of chocolate?",
+    "build_up": [
+      "Mocha and moka sound the same but name two things, a chocolate drink and a stovetop coffee maker: this is where the misunderstanding starts.",
+      "The word comes from Mokha, a coffee port in Yemen, so it first named a coffee with no chocolate in it.",
+      "Chocolate joined the word later, for reasons still debated, so the chocolate meaning is an addition and not the root.",
+      "Italian bars do serve espresso with cocoa, but under a different name, so the word mocha isn't needed there."
+    ],
+    "resolution": "Mocha is a chocolate latte named after a coffee port; in Italy the same sound brings to mind the moka pot, and the coffee with cocoa is called marocchino.",
+    "why": "Many people who travel in Italy order with words from their coffee shop at home, so the hook brings back a moment they may have lived without blaming them; the ending turns a small mix-up into a thought about words that travel, easy to pass on to whoever was at that counter."
+  },
+  "scenes": [
+    { "say": "Say mocha in Italy, and chocolate may not come to mind. The word means something else there.",
+      "screen": { "title": "Say “mocha” in Italy. Chocolate may not come to mind.", "subtitle": "" } },
+    { "say": "The first clue is the sound. Abroad, a mocha is espresso, hot milk and chocolate. In Italy, a moh-ka is a stovetop coffee maker.",
+      "cues": ["Abroad, a mocha", "In Italy, a"] },
+    { "say": "The second clue is a port in Yemen, called Mocha. Coffee shipped from there took its name, so the word first meant a coffee, without chocolate.",
+      "cues": ["a port in Yemen", "the word first meant"],
+      "screen": { "body": "Mokha is a port city on Yemen's Red Sea coast. The coffee shipped from there took its name. So a mocha was first a coffee, not a chocolate drink." } },
+    { "say": "Then chocolate joined the name, and how is still debated. One theory is that coffee from Yemen could taste slightly of chocolate.",
+      "cues": ["how is still", "One theory"],
+      "screen": { "body": "How chocolate joined the name is still debated. One theory points to coffee from Yemen, which could have a slightly chocolatey taste." } },
+    { "say": "Italy mixes coffee and cocoa too, but under another name. It's the mah-rohk-kee-noh: espresso, cocoa powder and milk foam in a small glass.",
+      "cues": ["under another name", "espresso, cocoa powder"],
+      "screen": { "body": "Italian bars mix coffee and cocoa too, under another name. A marocchino is espresso, cocoa powder and milk foam in a small glass." } },
+    { "say": "So a mocha is a chocolate latte named after a port. In Italy, that sound brings to mind the moh-ka pot. For coffee with cocoa, the word is mah-rohk-kee-noh.",
+      "cues": ["a chocolate latte", "For coffee with"] },
+    { "say": "Some words travel so far that every country pours something different into them.",
+      "cues": ["every country"],
+      "screen": { "title": "Some words travel far.", "body": "Every country pours something different into them." } }
+  ]
+}
