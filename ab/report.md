@@ -1,44 +1,45 @@
 # Test A/B: variante A (originale) contro B (Film)
 
-Aggiornato: 2026-12-28 19:49 · test spento dal 2026-10-29 · numeri congelati a 7 giorni dalla pubblicazione.
+Aggiornato: 2026-12-30 19:46 · test spento dal 2026-10-29 · numeri congelati a 7 giorni dalla pubblicazione.
 
 Metriche principali: **visualizzazioni e like** del carosello e del reel, e per il reel il **tempo medio di visione**. Le altre metriche sono in fondo, solo come contesto.
 
 ## Com'è andata finora
 
 Tendenze (medie dei post congelati):
-- visualizzazioni del carosello: A 75.9, B 74.9 (-1% per B)
-- like del carosello: A 4.2, B 4.5 (+5% per B)
-- visualizzazioni del reel: A 150, B 329 (+119% per B)
-- like del reel: A 6.1, B 12.3 (+100% per B)
-- visione media del reel: A 4.9 s, B 8.1 s (+63% per B)
+- visualizzazioni del carosello: A 75.9, B 74.4 (-2% per B)
+- like del carosello: A 4.2, B 4.4 (+3% per B)
+- visualizzazioni del reel: A 150, B 351 (+134% per B)
+- like del reel: A 6.1, B 12.1 (+98% per B)
+- visione media del reel: A 4.9 s, B 8.4 s (+69% per B)
 
 ## Metriche principali
 
 ### Carosello
 
-| Metrica (media · mediana) | A (originale) (n=8) | B (Film) (n=15) | A prima del test (n=10) |
+| Metrica (media · mediana) | A (originale) (n=8) | B (Film) (n=16) | A prima del test (n=10) |
 |---|---|---|---|
-| Visualizzazioni | 75.9 · 70.5 | 74.9 · 75 | 54.8 · 52.5 |
-| Like | 4.2 · 4 | 4.5 · 4 | 3.8 · 4 |
-| Like ogni 100 visualizzazioni | 6 · 5.9 | 6.3 · 6.2 | 6.8 · 6.7 |
+| Visualizzazioni | 75.9 · 70.5 | 74.4 · 73 | 54.8 · 52.5 |
+| Like | 4.2 · 4 | 4.4 · 4 | 3.8 · 4 |
+| Like ogni 100 visualizzazioni | 6 · 5.9 | 6.1 · 5.9 | 6.8 · 6.7 |
 
 ### Reel del post
 
-| Metrica (media · mediana) | A (originale) (n=8) | B (Film) (n=15) | A prima del test (n=8) |
+| Metrica (media · mediana) | A (originale) (n=8) | B (Film) (n=16) | A prima del test (n=8) |
 |---|---|---|---|
-| Visualizzazioni | 150 · 134 | 329 · 156 | 99.9 · 102 |
-| Like | 6.1 · 5.5 | 12.3 · 5 | 5.1 · 5 |
-| Visione media | 4.9 s · 4.9 s | 8.1 s · 6.6 s | 3.8 s · 3.9 s |
-| Visione media / durata del reel | 20.2% · 21.4% | 15.2% · 13.2% | 14.9% · 16.2% |
+| Visualizzazioni | 150 · 134 | 351 · 158 | 99.9 · 102 |
+| Like | 6.1 · 5.5 | 12.1 · 6 | 5.1 · 5 |
+| Visione media | 4.9 s · 4.9 s | 8.4 s · 7.0 s | 3.8 s · 3.9 s |
+| Visione media / durata del reel | 20.2% · 21.4% | 15.7% · 13.2% | 14.9% · 16.2% |
 
 ## Post del test
 
 | Data | ID | Variante | Serie | Carosello: visual. | Carosello: like | Reel: visual. | Reel: like | Reel: visione media | Stato |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-28 | 44 | B | Common mistake | 0 | 0 | – | – | – | in corso (0 gg) |
-| 2026-12-25 | 41 | B | One word | 100 | 7 | 644 | 13 | 12.8 s | in corso (3 gg) |
-| 2026-12-23 | 43 | B | Inside the cup | 64 | 3 | 673 | 10 | 13.0 s | in corso (5 gg) |
+| 2026-12-30 | 42 | B | One word | 0 | 0 | – | – | – | in corso (0 gg) |
+| 2026-12-28 | 44 | B | Common mistake | 54 | 4 | 285 | 11 | 11.2 s | in corso (2 gg) |
+| 2026-12-25 | 41 | B | One word | 105 | 7 | 645 | 14 | 12.7 s | in corso (5 gg) |
+| 2026-12-23 | 43 | B | Inside the cup | 68 | 3 | 676 | 10 | 13.0 s | congelato |
 | 2026-12-21 | 39 | B | One word | 71 | 4 | 156 | 4 | 9.5 s | congelato |
 | 2026-12-19 | 38 | B | One word | 62 | 4 | 130 | 5 | 5.1 s | congelato |
 | 2026-12-18 | 40 | B | Myth or fact | 41 | 5 | 137 | 4 | 5.9 s | congelato |
@@ -63,28 +64,28 @@ Tendenze (medie dei post congelati):
 | 2026-11-02 | 13 | A | Common mistake | 57 | 3 | 66 | 9 | 4.8 s | congelato |
 | 2026-10-30 | 12 | B | One word | 62 | 3 | 53 | 4 | 5.2 s | congelato |
 
-In attesa dei 7 giorni: ID 43 (B), ID 41 (B), ID 44 (B).
+In attesa dei 7 giorni: ID 41 (B), ID 44 (B), ID 42 (B).
 
 ## Altre metriche (contesto)
 
 ### Carosello: altre metriche
 
-| Metrica (media · mediana) | A (originale) (n=8) | B (Film) (n=15) | A prima del test (n=10) |
+| Metrica (media · mediana) | A (originale) (n=8) | B (Film) (n=16) | A prima del test (n=10) |
 |---|---|---|---|
-| Reach | 34.9 · 31.5 | 29.3 · 25 | 28 · 28 |
+| Reach | 34.9 · 31.5 | 29.1 · 25.5 | 28 · 28 |
 | Salvataggi | 0 · 0 | 0 · 0 | 0 · 0 |
 | Condivisioni | 0.1 · 0 | 0 · 0 | 0 · 0 |
-| Interazioni / reach | 17.1% · 17.3% | 20.9% · 19.0% | 18.2% · 18.3% |
+| Interazioni / reach | 17.1% · 17.3% | 20.3% · 18.3% | 18.2% · 18.3% |
 | Nuovi follower | 0 · 0 | 0 · 0 | 0 · 0 |
 
 ### Reel: altre metriche
 
-| Metrica (media · mediana) | A (originale) (n=8) | B (Film) (n=15) | A prima del test (n=8) |
+| Metrica (media · mediana) | A (originale) (n=8) | B (Film) (n=16) | A prima del test (n=8) |
 |---|---|---|---|
-| Reach | 127 · 115 | 279 · 129 | 87.6 · 91.5 |
-| Salvataggi | 1.8 · 1.5 | 4.1 · 2 | 0.1 · 0 |
-| Condivisioni | 0.1 · 0 | 1.9 · 0 | 0.1 · 0 |
-| Interazioni / reach | 8.2% · 7.0% | 8.0% · 6.2% | 10.0% · 8.5% |
+| Reach | 127 · 115 | 298 · 132 | 87.6 · 91.5 |
+| Salvataggi | 1.8 · 1.5 | 4 · 2 | 0.1 · 0 |
+| Condivisioni | 0.1 · 0 | 2 · 0.5 | 0.1 · 0 |
+| Interazioni / reach | 8.2% · 7.0% | 7.7% · 6.1% | 10.0% · 8.5% |
 
 ## Come leggerlo
 
