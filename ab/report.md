@@ -1,6 +1,6 @@
 # Test A/B: variante A (originale) contro B (Film)
 
-Aggiornato: 2026-12-30 19:46 · test spento dal 2026-10-29 · numeri congelati a 7 giorni dalla pubblicazione.
+Aggiornato: 2027-01-01 19:49 · test spento dal 2026-10-29 · numeri congelati a 7 giorni dalla pubblicazione.
 
 Metriche principali: **visualizzazioni e like** del carosello e del reel, e per il reel il **tempo medio di visione**. Le altre metriche sono in fondo, solo come contesto.
 
@@ -36,9 +36,10 @@ Tendenze (medie dei post congelati):
 
 | Data | ID | Variante | Serie | Carosello: visual. | Carosello: like | Reel: visual. | Reel: like | Reel: visione media | Stato |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 | 42 | B | One word | 0 | 0 | – | – | – | in corso (0 gg) |
-| 2026-12-28 | 44 | B | Common mistake | 54 | 4 | 285 | 11 | 11.2 s | in corso (2 gg) |
-| 2026-12-25 | 41 | B | One word | 105 | 7 | 645 | 14 | 12.7 s | in corso (5 gg) |
+| 2027-01-01 | 46 | B | At the bar | 0 | 0 | – | – | – | in corso (0 gg) |
+| 2026-12-30 | 42 | B | One word | 39 | 3 | 22 | 2 | 12.8 s | in corso (2 gg) |
+| 2026-12-28 | 44 | B | Common mistake | 68 | 5 | 287 | 11 | 11.2 s | in corso (4 gg) |
+| 2026-12-25 | 41 | B | One word | 112 | 7 | 645 | 14 | 12.7 s | in corso (7 gg) |
 | 2026-12-23 | 43 | B | Inside the cup | 68 | 3 | 676 | 10 | 13.0 s | congelato |
 | 2026-12-21 | 39 | B | One word | 71 | 4 | 156 | 4 | 9.5 s | congelato |
 | 2026-12-19 | 38 | B | One word | 62 | 4 | 130 | 5 | 5.1 s | congelato |
@@ -64,7 +65,7 @@ Tendenze (medie dei post congelati):
 | 2026-11-02 | 13 | A | Common mistake | 57 | 3 | 66 | 9 | 4.8 s | congelato |
 | 2026-10-30 | 12 | B | One word | 62 | 3 | 53 | 4 | 5.2 s | congelato |
 
-In attesa dei 7 giorni: ID 41 (B), ID 44 (B), ID 42 (B).
+In attesa dei 7 giorni: ID 41 (B), ID 44 (B), ID 42 (B), ID 46 (B).
 
 ## Altre metriche (contesto)
 
