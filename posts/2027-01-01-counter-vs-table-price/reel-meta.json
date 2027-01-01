@@ -1,0 +1,125 @@
+{
+  "duration": 55.27,
+  "size_mb": 14.2,
+  "voice": "af_heart",
+  "voice_speed": 1.0,
+  "music": {
+    "file": "Chris Isaak - Wicked Game.mp3",
+    "start": 0,
+    "gain_db": -6
+  },
+  "scenes": [
+    {
+      "start": 0.0,
+      "dur": 6.031,
+      "first": 0.0,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 0.12,
+      "voice_dur": 5.461,
+      "times": [
+        0.0,
+        3.286
+      ]
+    },
+    {
+      "start": 6.031,
+      "dur": 7.333,
+      "first": 0.06,
+      "step": 2.566,
+      "items": 3,
+      "voice_start": 6.151,
+      "voice_dur": 6.763,
+      "times": [
+        0.06,
+        1.661,
+        3.813
+      ]
+    },
+    {
+      "start": 13.364,
+      "dur": 9.189,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 13.484,
+      "voice_dur": 8.619,
+      "times": [
+        0.06,
+        2.44,
+        5.751
+      ]
+    },
+    {
+      "start": 22.553,
+      "dur": 8.015,
+      "first": 0.06,
+      "step": 2.805,
+      "items": 3,
+      "voice_start": 22.673,
+      "voice_dur": 7.445,
+      "times": [
+        0.06,
+        0.36,
+        5.022
+      ]
+    },
+    {
+      "start": 30.568,
+      "dur": 8.485,
+      "first": 0.06,
+      "step": 2.97,
+      "items": 3,
+      "voice_start": 30.688,
+      "voice_dur": 7.915,
+      "times": [
+        0.06,
+        1.454,
+        2.773
+      ]
+    },
+    {
+      "start": 39.053,
+      "dur": 9.253,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 3,
+      "voice_start": 39.173,
+      "voice_dur": 8.683,
+      "times": [
+        0.06,
+        0.872,
+        2.959
+      ]
+    },
+    {
+      "start": 48.305,
+      "dur": 6.955,
+      "first": 0.06,
+      "step": 3.0,
+      "items": 2,
+      "voice_start": 48.425,
+      "voice_dur": 5.035,
+      "times": [
+        0.06,
+        2.699
+      ]
+    }
+  ],
+  "hyperframes": "0.8.137",
+  "variant": "B",
+  "plan": {
+    "mechanism": "practical utility",
+    "tension": "unnoticed Italian detail",
+    "hook_type": "surprising everyday fact",
+    "curiosity": "Why would the same coffee, in the same bar, cost more just because you sat down?",
+    "build_up": [
+      "Many bars have a counter price and a table price: the viewer needs to know the two prices exist and what separates them.",
+      "Towns could cap the price of a coffee without service, which explains why the counter price was the one kept low.",
+      "The cap didn't cover table service, so bars could charge more there, and the two prices outlived the law.",
+      "The size of the gap shows it is real money, which makes the viewer ask what it buys."
+    ],
+    "resolution": "At the table you pay for the coffee plus the service of someone bringing it to you; the coffee itself is the same.",
+    "why": "Anyone who was surprised by a bill on an Italian square gets a fair explanation and a detail to remember for the next trip, so it's worth keeping or passing to a travel companion; the ending turns the price gap into a thought about when a chair is worth it, and people recognize their own table without being asked."
+  }
+}

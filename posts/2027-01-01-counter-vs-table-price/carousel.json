@@ -1,0 +1,13 @@
+{
+  "variant": "B",
+  "series": "At the bar",
+  "slides": [
+    { "type": "cover", "kicker": "At the bar", "title": "Why one Italian coffee can have two prices", "subtitle": "Same cup, same bar. It's usually not a tourist trap." },
+    { "type": "compare", "title": "Where you drink matters", "left": { "label": "Al banco: at the counter", "points": ["You drink standing up", "The barista hands you the cup", "Usually the lower price"] }, "right": { "label": "Al tavolo: at the table", "points": ["You sit down", "A server brings the cup", "Often a higher price"] } },
+    { "type": "text", "title": "The counter price was once capped", "body": "From 1911, Italian towns could set a maximum price for basic goods, and a cup of coffee counted as one. The cap applied to coffee without service. In practice, that meant an espresso standing at the bar.", "highlight": "The cap: coffee without service" },
+    { "type": "text", "title": "So the table cost extra", "body": "With the counter price held down, bars could still charge more for a coffee served at a table. The caps had faded by the 1990s. At many bars, the two prices stayed.", "highlight": "The law faded, the habit didn't" },
+    { "type": "number", "title": "How big is the gap?", "number": "24–65%", "caption": "How much more a cappuccino and a cornetto, Italy's croissant, could cost at the table in 2024, according to an Italian consumer group." },
+    { "type": "text", "title": "So what do you pay for?", "body": "The service, not a better coffee. At the counter you pay for the cup. At the table you also pay for someone to bring it to you. The gap is often wider in tourist areas, so check the listino, the posted price list.", "highlight": "Table price = coffee + service" },
+    { "type": "closing", "title": "Same coffee, two ways to spend the morning.", "body": "Some days two minutes at the counter are enough. Some days the chair is worth every cent." }
+  ]
+}

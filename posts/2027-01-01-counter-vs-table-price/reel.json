@@ -1,0 +1,36 @@
+{
+  "plan": {
+    "mechanism": "practical utility",
+    "tension": "unnoticed Italian detail",
+    "hook_type": "surprising everyday fact",
+    "curiosity": "Why would the same coffee, in the same bar, cost more just because you sat down?",
+    "build_up": [
+      "Many bars have a counter price and a table price: the viewer needs to know the two prices exist and what separates them.",
+      "Towns could cap the price of a coffee without service, which explains why the counter price was the one kept low.",
+      "The cap didn't cover table service, so bars could charge more there, and the two prices outlived the law.",
+      "The size of the gap shows it is real money, which makes the viewer ask what it buys."
+    ],
+    "resolution": "At the table you pay for the coffee plus the service of someone bringing it to you; the coffee itself is the same.",
+    "why": "Anyone who was surprised by a bill on an Italian square gets a fair explanation and a detail to remember for the next trip, so it's worth keeping or passing to a travel companion; the ending turns the price gap into a thought about when a chair is worth it, and people recognize their own table without being asked."
+  },
+  "scenes": [
+    { "say": "In Italy, sitting down can change the price of your coffee. It's the same cup, from the same bar.",
+      "cues": ["It's the same cup"],
+      "screen": { "title": "In Italy, sitting down can change your coffee's price.", "subtitle": "Same cup, same bar." } },
+    { "say": "Many bars have two prices. One is for standing at the counter. The other is for the table, and it's often higher.",
+      "cues": ["One is for standing", "The other is for"] },
+    { "say": "The reason goes back to nineteen eleven. Towns could cap the price of coffee. But the cap covered coffee without service, so one at the counter.",
+      "cues": ["Towns could cap", "coffee without service"],
+      "screen": { "body": "From 1911, Italian towns could set a maximum price for a cup of coffee. The cap applied to coffee without service: in practice, an espresso standing at the bar." } },
+    { "say": "So bars could still charge more at the table. The caps faded by the nineteen nineties, but at many bars the two prices stayed.",
+      "cues": ["bars could still", "but at many bars"] },
+    { "say": "The gap can be real. In twenty twenty-four, a cappuccino and a pastry could cost twenty-four to sixty-five percent more at the table.",
+      "cues": ["In twenty twenty-four", "a cappuccino and"] },
+    { "say": "So at the table, you're not paying for a better coffee. You're paying for the service, because someone brings it to you. You can check the posted price list first.",
+      "cues": ["you're not paying", "You're paying for the service"],
+      "screen": { "body": "The service, not a better coffee. At the table you also pay for someone to bring it to you. Check the listino, the posted price list." } },
+    { "say": "Some days, two minutes at the counter are enough. Some days, the chair is worth every cent.",
+      "cues": ["Some days, the chair"],
+      "screen": { "title": "Some days, the counter is enough.", "body": "Some days, the chair is worth every cent." } }
+  ]
+}
