@@ -156,5 +156,5 @@
   const on = []; // [id, from, to] : draw only while on stage
   window.RIG = { make, Actor, actor: (id) => actors[id], actors, BASE, stages: on, stage(id, a, b) { on.push([id, a, b]); },
     /* one linear tween drives every body: the setter runs on any seek */
-    attach(tl, total) { Object.values(actors).forEach(a => a.done()); const draw = (t) => on.forEach(([id, a, b]) => { if (t >= a - .05 && t <= b + .05) actors[id].draw(t); }); let cur = -1; const o = { get t() { return cur; }, set t(v) { cur = v; draw(v); } }; draw(0); on.forEach(([id, a]) => { if (a > 0) actors[id].draw(a); }); tl.fromTo(o, { t: 0 }, { t: total, duration: total, ease: "none", immediateRender: false }, 0); } };
+    attach(tl, total) { Object.values(actors).forEach(a => a.done()); const draw = (t) => Object.values(actors).forEach((a) => { const o = on.some(([id, f, e]) => id === a.id && t >= f - .005 && t < e + .005); if (o) a.draw(t); if (o !== a.shown) { a.shown = o; document.getElementById(a.id + "_vis").setAttribute("display", o ? "inline" : "none"); } }); let cur = -1; const o = { get t() { return cur; }, set t(v) { cur = v; draw(v); } }; draw(0); tl.fromTo(o, { t: 0 }, { t: total, duration: total, ease: "none", immediateRender: false }, 0); } };
 })();

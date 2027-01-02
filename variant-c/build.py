@@ -253,12 +253,12 @@ def main():
         m = motion(work)
         for w in m["warnings"]:
             print("  look at:", w)
-        if m["errors"]:
-            raise Fix("\n- ".join(["animation:"] + m["errors"]))
         ts = [round(x, 2) for x in np.arange(.05, tm["total"] - .05, tm["total"] / 72)]
         for i in range(3):
             print("Frames:", shots(work, ts[i * 24:(i + 1) * 24], work / f"sheets/sheet-{i + 1}.jpg", cols=8, width=245),
                   f"(from {ts[i * 24]}s, one every {tm['total'] / 72:.2f}s, left to right)")
+        if m["errors"]:
+            raise Fix("\n- ".join(["animation:"] + m["errors"]))
         if a.check:
             return 0
         dur, mb = encode(work, tm, folder)

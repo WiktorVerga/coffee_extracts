@@ -1,0 +1,78 @@
+{
+  "duration": 49.11,
+  "size_mb": 13.91,
+  "voice": "af_heart",
+  "voice_speed": 1.0,
+  "music": {
+    "file": "Satie - Gymnopédie No1.mp3",
+    "start": 5,
+    "gain_db": -6
+  },
+  "variant": "C",
+  "title": "The bar, at eight",
+  "plan": {
+    "human_truth": "You can know every word of an invitation and still show up in the wrong place.",
+    "hero": "Sam, a visitor with a new Italian friend (the viewer)",
+    "guide": "Giulia, the friend, and Ada, the barista",
+    "place": "one bar, from eight in the morning to eight in the evening",
+    "arc": {
+      "setup": "Giulia: the bar, at eight",
+      "problem": "Sam shows up in the evening, Giulia had waited in the morning",
+      "turning_point": "Sam spends a whole day at the counter and sees what it serves, hour by hour",
+      "payoff": "Next time, Sam is there at eight in the morning"
+    },
+    "emotion": "from embarrassment to being one of the regulars",
+    "curiosity": "how can you be twelve hours late for a bar?",
+    "resolution": "in Italy a bar is often where the day starts, not where it ends",
+    "mechanism": "unwritten rules",
+    "tension": "tourist vs local",
+    "why": "travelers recognize the misunderstanding, Italians recognize their own morning; the last line makes the viewer feel in on it"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "dur": 4.686
+    },
+    {
+      "id": "evening",
+      "start": 4.686,
+      "dur": 5.81
+    },
+    {
+      "id": "waiting",
+      "start": 10.496,
+      "dur": 5.181
+    },
+    {
+      "id": "alarm",
+      "start": 15.677,
+      "dur": 2.278
+    },
+    {
+      "id": "morning",
+      "start": 17.955,
+      "dur": 6.419
+    },
+    {
+      "id": "noon",
+      "start": 24.374,
+      "dur": 5.157
+    },
+    {
+      "id": "aperitivo",
+      "start": 29.532,
+      "dur": 5.744
+    },
+    {
+      "id": "answer",
+      "start": 35.276,
+      "dur": 7.977
+    },
+    {
+      "id": "end",
+      "start": 43.253,
+      "dur": 5.857
+    }
+  ]
+}

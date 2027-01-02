@@ -30,11 +30,11 @@
     sip(t) { return this.key(t, .6, P("AT_MOUTH"), "power2.inOut").key(t + .62, .5, { tilt: -48, hd: -15, ch: -6 }).key(t + 1.2, .5, P("CHEST", { hd: 2, ch: 3 })); },
     bite(t) { return this.key(t, .5, P("AT_MOUTH", { tilt: -10, hd: 2, ch: 4 }), "power2.inOut").nod(t + .55, 2, 5, 2).key(t + 1.15, .5, P("CHEST", { hd: 2, ch: 3 })); },
     point(t, x = 212, y = -92) { return this.key(t, .36, { hF: ["b", 104, 40], sp: -3, ch: -4, hd: -2 }, "sine.inOut").hand(t + .2, "point").key(t + .36, .4, { hF: ["b", x, y], wF: 0, sp: 4, ch: 8, hd: -7 }, "back.out(1.4)"); },
-    wave(t, n = 2) { this.hand(t, "open").key(t, .4, { hF: ["b", 120, -110], wF: -30, hd: -5 }, "sine.inOut"); for (let i = 0; i < n; i++) this.key(t + .4 + i * .36, .18, { hF: ["b", 150, -104], wF: -10 }).key(t + .58 + i * .36, .18, { hF: ["b", 112, -112], wF: -36 }); return this; },
+    wave(t, n = 2) { this.hand(t, "open").key(t, .4, { hF: ["b", 176, -128], wF: -34, hd: -5 }, "sine.inOut"); for (let i = 0; i < n; i++) this.key(t + .4 + i * .36, .18, { hF: ["b", 192, -116], wF: -8 }).key(t + .58 + i * .36, .18, { hF: ["b", 168, -134], wF: -46 }); return this; },
     shrug(t) { return this.key(t, .5, { hF: ["b", 176, 40], wF: -38, hB: ["b", 140, 80], wB: -30, sh: 15, hd: -5, sp: 4, ch: 7 }, "sine.inOut").key(t + .8, .5, { sh: 0, hd: 0 }); },
     down(t, d = .45) { return this.hand(t, "open").key(t, d, { hF: ["s", 0, 0], hB: ["s", 0, 0], wF: 0, wB: 0, sh: 0, tilt: 0 }); },
     think(t) { return this.key(t, .34, { hF: ["b", 150, 70] }, "sine.inOut").key(t + .22, .5, { hF: ["b", 76, -58], wF: 15, sp: 5, ch: 9, hd: -8 }, "sine.inOut"); },
-    look(t, hd, d = .4) { return this.key(t, d, { hd, ch: -hd * -.2 }); },
+    gaze(t, hd, d = .4) { return this.key(t, d, { hd, ch: -hd * -.2 }); },
     surprise(t) { return this.key(t, .24, { sp: -8, ch: -10, hd: -6, sh: 14 }, "sine.out").key(t + .3, .45, { sp: 2, ch: 5, hd: 2, sh: 3 }); },
     laugh(t, n = 3) { this.key(t, .25, { hd: -9, ch: -4 }); for (let i = 0; i < n; i++) this.key(t + .2 + i * .24, .12, { sh: 11 }).key(t + .32 + i * .24, .12, { sh: 0 }); return this.key(t + .3 + n * .24, .35, { hd: 0, ch: 4 }); },
     /* talking with the front hand, the Italian way; ends with the hand at the chest */
