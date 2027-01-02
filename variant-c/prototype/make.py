@@ -6,7 +6,7 @@ HERE = Path(__file__).resolve().parent; C = HERE.parent; ROOT = C.parent; work =
 tm = json.loads((work / "timing.json").read_text())
 html = (HERE / "index.html").read_text().replace("{{DURATION}}", f"{tm['total']:.2f}").replace("{{TIMING}}", json.dumps(tm, ensure_ascii=False))
 (work / "index.html").write_text(html)
-for f in (C / "kit.js", HERE / "scenes.js", ROOT / "variant-b/reel/vendor/gsap.min.js"): shutil.copy(f, work)
+for f in (C / "kit.js", C / "rig.js", HERE / "scenes.js", ROOT / "variant-b/reel/vendor/gsap.min.js"): shutil.copy(f, work)
 shutil.copytree(ROOT / "variant-b/fonts", work / "fonts", dirs_exist_ok=True)
 if not (work / "grain.png").exists():
     from PIL import Image

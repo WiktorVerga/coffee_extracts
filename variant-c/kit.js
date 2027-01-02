@@ -42,72 +42,13 @@
   const page = (id, label) => `<g id="${id}"><path d="M-220,-130 H220 V204 Q220,230 194,230 H-194 Q-220,230 -220,204Z" fill="${C.white}" ${L}/><text x="0" y="110" text-anchor="middle" class="ser" font-size="172" letter-spacing="-6" fill="${C.espresso}">${label}</text></g>`;
   const pigeon = () => `<path d="M-46,-26 Q-20,-58 18,-48 Q30,-78 48,-70 Q60,-62 52,-44 Q40,-8 0,-10 Q-30,-8 -72,-22Z" fill="#8b8a84"/><path d="M52,-62 l16,6 l-15,4z" fill="${C.gold}"/><circle cx="46" cy="-62" r="4" fill="${C.ink}"/><path d="M-6,-10 v12 M10,-10 v12" stroke="${C.terra}" stroke-width="5"/><path d="M-40,-28 Q-10,-46 14,-34 Q0,-18 -40,-20Z" fill="#6f6e69"/>`;
 
-  /* ---------- people ---------- */
-  const HAIR = {
-    bob: (c) => `<path d="M-58,74 Q-108,-92 6,-96 Q76,-94 70,-34 Q34,-58 2,-44 Q-4,16 -14,74Z" fill="${c}" ${L}/>`,
-    short: (c) => `<path d="M-66,18 Q-92,-94 6,-96 Q72,-94 68,-40 Q34,-56 -2,-46 Q-14,-20 -20,8 Q-40,34 -60,40Z" fill="${c}" ${L}/>`,
-    bun: (c) => `<circle cx="-62" cy="-78" r="36" fill="${c}" ${L}/><path d="M-62,30 Q-94,-92 6,-94 Q74,-92 68,-38 Q24,-62 -8,-40 Q-20,0 -32,32Z" fill="${c}" ${L}/>`,
-  };
-  const PO = {
-    stand: { hip: [0, -420], lean: 0, kF: [14, -215], fF: [26, -14], kB: [-12, -215], fB: [-28, -14], eF: [24, -150], hF: [52, -36], eB: [-20, -150], hB: [0, -36], head: 0 },
-    sit: { hip: [0, -258], lean: -3, kF: [196, -262], fF: [206, -14], kB: [176, -250], fB: [140, -14], eF: [60, -150], hF: [176, -96], eB: [40, -150], hB: [140, -84], head: 0 },
-  };
-  const pose = (base, over) => Object.assign({}, PO[base] || base, over || {});
-  const legD = (h, k, f) => `M${h[0]},${h[1]} L${k[0]},${k[1]} L${f[0]},${f[1] - 10}`;
-  const armD = (e, h) => `M0,-262 L${e[0]},${e[1]} L${h[0]},${h[1]}`;
-  function person(id, o) {
-    const sk = o.skin || C.skin, sh = o.shirt, sd = o.shirtD || sh, pa = o.pants || C.espresso;
-    const shoe = (n) => `<path id="${id}_${n}" d="M-26,14 V-14 Q-10,-26 14,-16 Q46,-8 54,14Z" fill="${o.shoes || C.ink}" ${L}/>`;
-    return `<g id="${id}">
-      <g id="${id}_ub"><path id="${id}_aBo" fill="none" stroke="${C.ink}" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/><path id="${id}_aB" fill="none" stroke="${sd}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle id="${id}_hB" r="26" fill="${sk}" ${L}/><g id="${id}_propB">${o.propB || ""}</g></g>
-      <path id="${id}_lBo" fill="none" stroke="${C.ink}" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/><path id="${id}_lB" fill="none" stroke="${o.pantsD || "#2a211c"}" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>${shoe("sB")}
-      <path id="${id}_lFo" fill="none" stroke="${C.ink}" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/><path id="${id}_lF" fill="none" stroke="${pa}" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>${shoe("sF")}
-      <g id="${id}_uf"><path d="M-16,-290 h36 v-60 h-36z" fill="${sk}" ${L}/><path d="M-66,-270 Q-52,-312 0,-312 Q56,-312 68,-266 Q84,-140 62,20 Q0,36 -58,20 Q-82,-140 -66,-270Z" fill="${sh}" ${L}/>
-        ${o.apron ? `<path d="M-6,-230 H66 Q78,-120 62,20 L54,150 Q0,166 -60,146 L-58,10 Q-16,-20 -6,-230Z" fill="${o.apron}" ${L}/>` : ""}
-        <g id="${id}_hd">${o.hairBack || ""}<ellipse cx="6" cy="0" rx="64" ry="74" fill="${sk}" ${L}/><path d="M66,-10 q30,18 1,30" fill="${sk}" ${L}/>
-          <g id="${id}_eye"><ellipse cx="38" cy="-8" rx="6.5" ry="8" fill="${C.ink}"/></g><path id="${id}_brow" d="M26,-28 q12,-9 25,-2" stroke="${o.hair}" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path id="${id}_mouth" d="M28,36 q14,13 30,0" stroke="${C.ink}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="22" cy="20" r="12" fill="${C.terra}" opacity=".28"/>
-          ${o.moustache ? `<path d="M30,26 q18,-12 42,2 q-20,14 -42,-2z" fill="${o.hair}"/>` : ""}${HAIR[o.hairStyle](o.hair)}<ellipse cx="-12" cy="8" rx="11" ry="15" fill="${sk}"/></g>
-        ${o.bag ? `<path d="M-52,-300 Q10,-200 52,-30" fill="none" stroke="${C.ink}" stroke-width="20"/><path d="M-52,-300 Q10,-200 52,-30" fill="none" stroke="${C.gold}" stroke-width="11"/>` : ""}<path id="${id}_aFo" fill="none" stroke="${C.ink}" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path id="${id}_aF" fill="none" stroke="${sd}" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><g id="${id}_propF">${o.propF || ""}</g><circle id="${id}_hF" r="27" fill="${sk}" ${L}/></g></g>`;
-  }
-
   /* ---------- animation helpers ---------- */
-  let tl; const state = {};
+  let tl;
   const E = (id) => { const e = document.getElementById(id); if (!e) throw new Error("no element " + id); return e; };
-  function parts(id, p) {
-    return [[`${id}_lFo`, { attr: { d: legD(p.hip, p.kF, p.fF) } }], [`${id}_lBo`, { attr: { d: legD(p.hip, p.kB, p.fB) } }], [`${id}_aFo`, { attr: { d: armD(p.eF, p.hF) } }], [`${id}_aBo`, { attr: { d: armD(p.eB, p.hB) } }], [`${id}_lF`, { attr: { d: legD(p.hip, p.kF, p.fF) } }], [`${id}_lB`, { attr: { d: legD(p.hip, p.kB, p.fB) } }],
-      [`${id}_sF`, { x: p.fF[0], y: p.fF[1] }], [`${id}_sB`, { x: p.fB[0], y: p.fB[1] }],
-      [`${id}_aF`, { attr: { d: armD(p.eF, p.hF) } }], [`${id}_aB`, { attr: { d: armD(p.eB, p.hB) } }],
-      [`${id}_hF`, { x: p.hF[0], y: p.hF[1] }], [`${id}_hB`, { x: p.hB[0], y: p.hB[1] }], [`${id}_propF`, { x: p.hF[0], y: p.hF[1] }], [`${id}_propB`, { x: p.hB[0], y: p.hB[1] }],
-      [`${id}_uf`, { x: p.hip[0], y: p.hip[1], rotation: p.lean, svgOrigin: "0 0" }], [`${id}_ub`, { x: p.hip[0], y: p.hip[1], rotation: p.lean, svgOrigin: "0 0" }],
-      [`${id}_hd`, { x: 12, y: -398, rotation: p.head, svgOrigin: "0 40" }]];
-  }
   const A = {
-    C, r, g, steam, cup, cornetto, coin, table, chair, counter, machine, tag, calendar, page, pigeon, person, pose, PO,
+    C, r, g, steam, cup, cornetto, coin, table, chair, counter, machine, tag, calendar, page, pigeon,
     begin(t) { tl = t; },
-    setPose(id, p) { state[id] = p; parts(id, p).forEach(([e, v]) => gsap.set(E(e), v)); },
-    to(id, p, t, dur, ease = "power2.inOut") {
-      const from = parts(id, state[id]), to = parts(id, p); state[id] = p;
-      to.forEach(([e, v], i) => tl.fromTo(E(e), Object.assign({}, from[i][1]), Object.assign({ duration: dur, ease, immediateRender: false }, v), t));
-    },
-    /* an actor lives in <g id=X_pos><g id=X_dir>…: position and facing in world units */
-    actor: (id, o, s = .95) => `<g id="${id}_pos"><g id="${id}_dir"><g transform="scale(${s})">${person(id, o)}</g></g></g>`,
-    put(id, x, dir, t) { const v = { x, y: 1300 }; if (t == null) { gsap.set(E(id + "_pos"), v); gsap.set(E(id + "_dir"), { scaleX: dir, svgOrigin: "0 0" }); } else { tl.set(E(id + "_pos"), v, t); tl.set(E(id + "_dir"), { scaleX: dir, svgOrigin: "0 0" }, t); } A.X[id] = x; },
-    X: {},
-    jump(id, p, t) { state[id] = p; parts(id, p).forEach(([e, v]) => tl.set(E(e), v, t)); },
-    go(id, x1, t, dur, steps) { tl.set(E(id + "_dir"), { scaleX: x1 > A.X[id] ? 1 : -1, svgOrigin: "0 0" }, t); A.walk(id, A.X[id], x1, t, dur, steps, {}, E(id + "_pos")); A.X[id] = x1; },
-    mood(id, m, t) { const b = { happy: ["M26,-28 q12,-9 25,-2", "M28,36 q14,13 30,0"], worried: ["M26,-26 q12,-12 25,-14", "M30,42 q12,-10 26,0"], wow: ["M26,-36 q12,-9 25,-2", "M36,36 q8,12 16,0"] }[m]; tl.set(E(id + "_brow"), { attr: { d: b[0] } }, t); tl.set(E(id + "_mouth"), { attr: { d: b[1] } }, t); },
-    walk(id, x0, x1, t, dur, steps, hold = {}, node) {
-      const el = node || E(id), base = state[id], n = steps, d = dur / n;
-      tl.fromTo(el, { x: x0 }, { x: x1, duration: dur, ease: "none", immediateRender: false }, t);
-      for (let i = 0; i < n; i++) {
-        const s = i % 2 ? -1 : 1;
-        const a = { kF: [14 + 62 * s, -222], fF: [95 * s, s > 0 ? -14 : -46], kB: [14 - 62 * s, -222], fB: [-95 * s, s > 0 ? -46 : -14], hip: [0, -412] };
-        const mid = { kF: [34, -222], fF: [6, s > 0 ? -60 : -14], kB: [34, -222], fB: [6, s > 0 ? -14 : -60], hip: [0, -424] };
-        A.to(id, pose(base, Object.assign({}, mid, hold)), t + i * d, d / 2, "sine.in"); A.to(id, pose(base, Object.assign({}, a, hold)), t + (i + .5) * d, d / 2, "sine.out");
-      }
-      A.to(id, base, t + dur, .25);
-    },
+    mood(id, m, t) { const b = { happy: ["M26,-28 q12,-9 25,-2", "M28,36 q14,13 30,0"], worried: ["M26,-26 q12,-12 25,-14", "M30,42 q12,-10 26,0"], wow: ["M26,-36 q12,-9 25,-2", "M36,36 q8,12 16,0"], calm: ["M26,-28 q12,-6 25,-1", "M30,37 q12,5 24,0"] }[m]; tl.set(E(id + "_brow"), { attr: { d: b[0] } }, t); tl.set(E(id + "_mouth"), { attr: { d: b[1] } }, t); },
     /* camera: [x, y, zoom] = the world point in the middle of the frame (an attribute, so zooming never drifts) */
     camT: (c) => `translate(${r(540 - c[0] * c[2])} ${r(960 - c[1] * c[2])}) scale(${c[2]})`,
     camSet(id, c) { E(id).setAttribute("transform", A.camT(c)); },
@@ -123,7 +64,7 @@
     },
     swing(id, t, dur, a = 7) { const n = Math.max(1, Math.round(dur / .8)); for (let i = 0; i < n; i++) tl.fromTo(E(id), { rotation: (i % 2 ? a : -a) * (1 - i / n), svgOrigin: "0 -92" }, { rotation: (i % 2 ? -a : a) * (1 - (i + 1) / n), svgOrigin: "0 -92", duration: .8, ease: "sine.inOut", immediateRender: false }, t + i * .8); },
     steamAll(root, t0, t1) {
-      document.querySelectorAll(`#${root} .steam`).forEach((el) => {
+      document.getElementById(root).querySelectorAll(".steam").forEach((el) => {
         const k = +el.dataset.k, d = 2.1;
         for (let t = t0 - k * .7; t < t1; t += d) {
           tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: .75, y: 4, duration: d * .45, ease: "sine.out", immediateRender: false }, Math.max(t, 0));
