@@ -135,12 +135,16 @@ def update(store, refresh_all=False, offline=False):
             except json.JSONDecodeError:
                 pass
         reel_meta = ROOT / folder / "reel-meta.json"
-        if reel_id and reel_meta.exists():
+        if (reel_id or e.get("variant") == "C") and reel_meta.exists():
             try:
                 rec.setdefault("reel", {})["duration"] = json.loads(reel_meta.read_text(encoding="utf-8")).get("duration")
             except json.JSONDecodeError:
                 pass
-        for kind, media_id, metrics in (("post", e["media_id"], POST_METRICS), ("reel", reel_id, REEL_METRICS)):
+        if e.get("variant") == "C":   # an animated story is one video: the post IS the reel
+            kinds = (("reel", e["media_id"], REEL_METRICS),)
+        else:
+            kinds = (("post", e["media_id"], POST_METRICS), ("reel", reel_id, REEL_METRICS))
+        for kind, media_id, metrics in kinds:
             if not media_id:
                 continue
             m = rec.setdefault(kind, {})
@@ -209,8 +213,9 @@ def group_of(rec):
     return "A0"
 
 
-GROUP_NAME = {"A": "A (originale)", "B": "B (Film)", "A0": "A prima del test"}
-GROUPS = ("A", "B", "A0")
+GROUP_NAME = {"A": "A (originale)", "B": "B (Film)", "C": "C (storie animate)", "A0": "A prima del test"}
+GROUPS = ("A", "B", "C", "A0")
+KIND_GROUPS = {"post": ("A", "B", "A0"), "reel": GROUPS}   # the stories have no carousel
 # (label, key, format): the main metrics first, chosen by the owner
 POST_MAIN = [("Visualizzazioni", "views", "n"), ("Like", "likes", "n"),
              ("Like ogni 100 visualizzazioni", "likes_per_100_views", "n")]
@@ -231,11 +236,13 @@ def build_report(store, warnings):
     s = ab.settings()
     days = s.get("measure_after_days", 7)
     lines = [
-        "# Test A/B: variante A (originale) contro B (Film)",
+        "# Andamento dei post: storie animate (C) a confronto con A e B",
         "",
         f"Aggiornato: {now().strftime('%Y-%m-%d %H:%M')} · test {'attivo' if s.get('enabled') else 'spento'}"
         f" dal {s.get('started_on') or '–'} · numeri congelati a {days} giorni dalla pubblicazione.",
         "",
+        "Dal 4 gennaio 2027 ogni uscita è una **storia animata (C)**: un solo video, senza carosello. Il test A/B dei"
+        " caroselli è finito (ha vinto B): A e B restano qui come termine di paragone per i reel.", "",
         "Metriche principali: **visualizzazioni e like** del carosello e del reel, e per il reel il"
         " **tempo medio di visione**. Le altre metriche sono in fondo, solo come contesto.",
         "",
@@ -244,7 +251,7 @@ def build_report(store, warnings):
     pending = []
     for folder, rec in sorted(store.items(), key=lambda kv: kv[1].get("published_at") or ""):
         g = group_of(rec)
-        if (rec.get("post") or {}).get("frozen"):
+        if (rec.get("post") or rec.get("reel") or {}).get("frozen"):
             groups[g].append(rec)
         elif g != "A0":
             pending.append(rec)
@@ -252,12 +259,12 @@ def build_report(store, warnings):
     means = {}
 
     def table(kind, cols, title):
-        n = {g: sum(1 for r in groups[g] if frozen(r, kind)) for g in GROUPS}
+        n = {g: sum(1 for r in groups[g] if frozen(r, kind)) for g in KIND_GROUPS[kind]}
         out = [f"### {title}", "", "| Metrica (media · mediana) | " +
-               " | ".join(f"{GROUP_NAME[g]} (n={n[g]})" for g in GROUPS) + " |", "|---|" + "---|" * len(GROUPS)]
+               " | ".join(f"{GROUP_NAME[g]} (n={n[g]})" for g in KIND_GROUPS[kind]) + " |", "|---|" + "---|" * len(KIND_GROUPS[kind])]
         for label, key, k in cols:
             cells = []
-            for g in GROUPS:
+            for g in KIND_GROUPS[kind]:
                 mean, med = agg([d[key] for d in (frozen(r, kind) for r in groups[g]) if d])
                 means[(kind, g, key)] = mean
                 cells.append("–" if mean is None else f"{fmt(mean, k)} · {fmt(med, k)}")
@@ -287,6 +294,14 @@ def build_report(store, warnings):
         diff = f"{(b - a) / a * 100:+.0f}% per B" if a else "A a zero"
         trend.append(f"- {label}: A {fmt(a, k)}, B {fmt(b, k)} ({diff})")
     lines += (["Tendenze (medie dei post congelati):"] + trend) if trend else ["Ancora nessun post congelato per entrambe le varianti."]
+    vs = []
+    for key, label, k in (("views", "visualizzazioni", "n"), ("likes", "like", "n"), ("avg_watch_s", "visione media", "s"), ("watch_share", "parte del video vista", "%")):
+        b, c = means.get(("reel", "B", key)), means.get(("reel", "C", key))
+        if b and c is not None:
+            vs.append(f"- {label}: B {fmt(b, k)}, C {fmt(c, k)} ({(c - b) / b * 100:+.0f}% per C)")
+    nc = len(groups["C"])
+    lines += ["", f"### Storie animate (C) contro i reel di B: storie congelate: {nc}"
+              + (f", troppo poche per un verdetto (ne servono {MIN_POSTS})" if nc < MIN_POSTS else ""), ""] + (vs or ["Ancora nessun dato."])
     lines += ["", "## Metriche principali", ""] + post_main + [""] + reel_main + [""]
 
     lines += ["## Post del test", "",
@@ -296,11 +311,12 @@ def build_report(store, warnings):
         if not rec.get("in_test"):
             continue
         post, reel = rec.get("post") or {}, rec.get("reel") or {}
+        main = post or reel
         ps, rs = post.get("frozen") or post.get("latest"), reel.get("frozen") or reel.get("latest")
         d = derived(ps) if ps else {}
         r = derived(rs, reel.get("duration")) if rs else {}
-        state = "congelato" if post.get("frozen") else (
-            f"in corso ({fmt(rec.get('age_days'))} gg)" if ps else "nessun dato ancora")
+        state = "congelato" if main.get("frozen") else (
+            f"in corso ({fmt(rec.get('age_days'))} gg)" if ps or rs else "nessun dato ancora")
         if post.get("errors") or reel.get("errors"):
             state += " · errore API"
         lines.append(f"| {(rec.get('published_at') or '')[:10]} | {rec.get('id')} | {rec.get('variant')} |"
@@ -311,8 +327,8 @@ def build_report(store, warnings):
             f"ID {r.get('id')} ({r.get('variant')})" for r in pending) + "."]
     lines += ["", "## Altre metriche (contesto)", ""] + post_more + [""] + reel_more + [""]
     lines += ["## Come leggerlo", "",
-              "- Ogni nuovo post riceve A o B a turno (scripts/ab.py): così le due varianti escono negli stessi"
-              " giorni e con argomenti misti.",
+              "- Durante il test ogni post riceveva A o B a turno, negli stessi giorni. Le storie C escono dopo, in un"
+              " periodo diverso: il confronto con B è un'indicazione, non una prova.",
               "- I numeri vengono congelati quando il post compie i giorni indicati sopra, così ogni post è"
               " misurato alla stessa età. \"A prima del test\" è solo un riferimento: quei post sono stati"
               " misurati più tardi e in un periodo diverso.",
@@ -326,7 +342,7 @@ def build_report(store, warnings):
         if any("manage_insights" in w or "permission" in w.lower() or "(#10)" in w for w in warnings):
             lines += ["Il token Instagram potrebbe non avere il permesso `instagram_business_manage_insights`:"
                       " va aggiunto all'app e il token va rigenerato.", ""]
-    return "\n".join(lines), {"A": na, "B": nb, "pending": len(pending), "means": means}
+    return "\n".join(lines), {"A": na, "B": nb, "C": nc, "pending": len(pending), "means": means}
 
 
 def main():
@@ -343,8 +359,8 @@ def main():
     m = summary["means"]
     pv = lambda g: fmt(m.get(("post", g, "views")))
     rw = lambda g: fmt(m.get(("reel", g, "avg_watch_s")), "s")
-    print(f"A/B report: frozen posts A={summary['A']} B={summary['B']}, waiting={summary['pending']}; "
-          f"carousel views A={pv('A')} B={pv('B')}; reel avg watch A={rw('A')} B={rw('B')} -> ab/report.md")
+    print(f"A/B report: frozen posts A={summary['A']} B={summary['B']} C={summary['C']}, waiting={summary['pending']}; "
+          f"carousel views A={pv('A')} B={pv('B')}; reel avg watch A={rw('A')} B={rw('B')} C={rw('C')} -> ab/report.md")
 
 
 if __name__ == "__main__":

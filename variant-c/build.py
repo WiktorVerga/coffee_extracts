@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "scripts/reel_animated"), str(ROOT / "scripts")]
 import build_reel as B  # noqa: E402
+from publish_story import source  # noqa: E402
 
 CONF = json.loads((HERE / "variant.json").read_text(encoding="utf-8"))
 RULES = CONF["story"]
@@ -263,7 +264,7 @@ def main():
             return 0
         dur, mb = encode(work, tm, folder)
         meta = {"duration": round(dur, 2), "size_mb": round(mb, 2), "voice": B.CFG["voice"], "voice_speed": B.CFG["voice_speed"],
-                "music": {"file": music or None, **mmeta}, "variant": "C", "title": st["title"], "plan": {k: st[k] for k in RULES["required"] if k not in ("beats", "sources", "title")},
+                "music": {"file": music or None, **mmeta}, "variant": "C", "title": st["title"], "plan": {k: st[k] for k in RULES["required"] if k not in ("beats", "sources", "title", "id", "idea", "series")}, "source": source(folder),
                 "beats": [{"id": b["id"], "start": b["start"], "dur": b["dur"]} for b in tm["beats"]]}
         (folder / "reel-meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"DONE: {folder.name}/reel.mp4  {dur:.1f}s  {mb:.1f} MB")

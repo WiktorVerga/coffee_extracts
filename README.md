@@ -1,17 +1,19 @@
 # Coffee Autopost
 
-A system that automatically publishes Instagram carousels starting from one row in a Google Sheet.
-You write the idea (in Italian), a Claude Code routine does the rest: English copy, design, publishing.
+A system that automatically publishes short animated stories about Italian coffee on Instagram, starting from one row in a Google Sheet.
+You write the idea (in Italian), a Claude Code routine does the rest: story, voice, animation, caption, publishing.
 
 ```
 Google Sheet (ideas, in Italian) ──► Claude routine (Mon · Wed · Fri, evening)
-                                       │  picks the idea, writes slides and caption in US English
-                                       │  renders the slides (HTML template → JPEG)
-                                       │  saves them to GitHub (public repo)
-                                       └► Instagram API ──► carousel published
+                                       │  picks the idea, finds the sources, writes the story in US English
+                                       │  draws and animates it (HyperFrames), adds voice and music
+                                       │  saves the video to GitHub (public repo)
+                                       └► Instagram API ──► one video published (no carousel)
 ```
 
-Cost: nothing beyond the Claude Pro subscription. Each run uses part of the plan's usage limits, like a regular session.
+Cost: nothing beyond the Claude subscription. Each run uses part of the plan's usage limits, like a regular session.
+
+Since 2027-01-04 every post is an animated story ("variant C"). The carousels and their reels, published until 2027-01-01, are made with the files marked *(old)* below: they stay because old posts point to them and the story engine still loads the voice, music and fonts from there. The setup steps below were written for the carousels: accounts, token, environment and routine are the same.
 
 ---
 
@@ -19,26 +21,24 @@ Cost: nothing beyond the Claude Pro subscription. Each run uses part of the plan
 
 | Path | Contents |
 |---|---|
-| `guide/style-guide.md` | Voice, fact rules, carousel structure. **The most important file: edit it as much as you like.** |
-| `template/carousel.html` | The design. Open it in a browser to preview; colors and sizes are variables at the top of the file. |
-| `variant-b/` | Variant B of the A/B test ("Film"), all in one folder: carousel and reel templates, fonts, reel settings and rules. See `variant-b/README.md`. |
-| `scripts/ab.py`, `scripts/ab_report.py`, `ab/` | A/B test (closed on 2026-12-11, B won: every new post uses B): which variant each post gets, and the insights report in `ab/report.md`. See below. |
-| `template/fonts/` | Archivo Black (titles) and Archivo Narrow (body text), OFL license, free for commercial use too. |
-| `posts/example-moka/` | A complete example carousel: JSON, caption and images. |
-| `scripts/render.py` | Turns `carousel.json` into 1080×1350 JPEG images. |
-| `scripts/publish.py` | Publishes the carousel to Instagram. |
-| `scripts/log.py` | Tracks which ideas have been used (`log.json`). |
-| `scripts/refresh_token.py` | Refreshes the Instagram token (run it about every 50 days). |
+| `variant-c/` | **The animated stories**: rules (`STORY.md`), characters, places, animation engine, builder. See `variant-c/README.md`. |
+| `guide/style-guide.md` | Audience, voice, fact rules, caption, hooks and endings. **The most important file: edit it as much as you like.** |
 | `CLAUDE.md` | The procedure Claude follows on every run. |
 | `ROUTINE-PROMPT.txt` | The text to paste into the routine. |
+| `scripts/publish_story.py` | Publishes a story; `--pending` lists the finished ones not published yet, `--dry-run` tries without publishing. |
+| `scripts/log.py` | Tracks which ideas have been used (`log.json`). |
+| `scripts/ab_report.py`, `ab/` | The numbers of every post, and the comparison of the stories with the old reels (`ab/report.md`). |
+| `music/` | **Your tracks.** Format and rules in `music/README.md`. |
+| `scripts/refresh_token.py` | Refreshes the Instagram token (run it about every 50 days). |
 | `setup-environment.sh` | The script to paste into the cloud environment. |
 | `config.json` | Handle, mode (`preview` / `publish`), sheet ID, repo. |
-| `highlights/highlights.json` | Text of the evergreen highlight stories (Start, Moka, Espresso, Gear, Q&A). |
-| `template/story.html`, `template/highlight-cover.html` | Design of the stories (1080×1920) and of the highlight covers. |
-| `scripts/render_highlights.py` | Turns `highlights.json` into PNG stories and covers in `highlights/out/`. |
+| `highlights/highlights.json`, `template/story.html`, `template/highlight-cover.html`, `scripts/render_highlights.py` | The evergreen highlight stories, made and uploaded by hand. |
+| `template/carousel.html`, `variant-b/`, `REEL-ANIMATED.md`, `scripts/render.py`, `scripts/publish.py`, `scripts/publish_post_reel.py`, `scripts/ab.py`, `posts/example-moka/` | *(old)* the carousels, their animated reels and the A/B test. |
+
+**A story of your own:** put `story.json` and `scenes.js` in a folder of `posts/`, run `python3 variant-c/build.py posts/<folder>`, add `caption.txt`, push. The next run finds it ready and publishes it before looking at the sheet.
 
 **Ideas sheet:** [Autopost Caffè – Idee](https://docs.google.com/spreadsheets/d/1Osn--FyHY-qSU6iafApyH9PRawN3fmOYrlK0VaShaEE/edit). It already has 10 test ideas, in Italian.
-Columns: `ID` (unique number, never reused), `Idea`, `Note e fonti` (optional notes and sources, they override what Claude "knows"), `Rubrica` (optional series, Italian names are mapped in the guide), `Stato` (empty = to do, `salta` = skip it).
+Columns: `ID` (unique number, never reused), `Idea`, `Note e fonti` (optional notes and sources, they override what Claude "knows"), `Rubrica` (optional series, Italian names are mapped in the guide), `Stato` (empty = to do, `salta` = skip it), `Storia (nuovo stile video)` (optional: setting, misunderstanding and ending of the story; if empty, Claude invents it).
 
 ---
 
@@ -173,7 +173,7 @@ To change colors, fonts or icons, edit `template/story.html` and `template/highl
 2. Once posted, open your profile → **New** (the + under the bio) → select that group's stories → name it (Start, Moka, Espresso, Gear, Q&A) → **Edit cover** → pick the matching image from `covers/`.
 3. Repeat for each group. To add stories to an existing highlight later: open the story → **Highlight** → pick the group.
 
-## Animated reel of every post
+## Animated reel of every post (old, until 2027-01-01)
 
 Every carousel also gets a **30-second animated reel** with the same content and the same look: the slides animate in 9:16 with wipes between them, the voice `af_heart` (HyperFrames TTS, Kokoro) reads a short spoken version of each slide, every transition has a sound effect, and a track from `music/` plays under the voice. It is built and published by the **same routine** as the carousel (steps 5b and 7b of `CLAUDE.md`, details in `REEL-ANIMATED.md`), fully on its own. It is separate from the Tuesday/Thursday YouTube reels below, which stay as they are.
 

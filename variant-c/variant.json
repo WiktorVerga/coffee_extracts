@@ -1,13 +1,11 @@
 {
   "name": "C - Scene",
-  "about": "Variant C 'Scene': one animated story per post, no carousel. Used for every new post from 2027-01-04.",
-  "carousel_template": "index.html",
-  "fonts": "../variant-b/fonts",
-  "reel_template": "index.html",
-  "reel_vendor": "../variant-b/reel/vendor",
-  "reel_rules": "STORY.md",
+  "about": "Variant C 'Scene': one animated story per post, no carousel. Rules: variant-c/STORY.md",
   "story": {
     "required": [
+      "id",
+      "idea",
+      "series",
       "title",
       "human_truth",
       "hero",

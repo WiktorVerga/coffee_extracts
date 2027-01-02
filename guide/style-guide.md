@@ -7,7 +7,7 @@
 
 ## 1. What the page is
 
-- **What it is:** an English-language page that explains **Italian coffee culture** to people outside Italy: what Italian coffee words really mean, how Italian bars work, and the habits and regional traditions behind the cup. This is the main topic, and most posts belong to it. Home coffee (the **moka pot** and **home espresso**) stays as a secondary topic, for practical posts and for tips that fit a cultural post. One idea per carousel, explained well.
+- **What it is:** an English-language page that explains **Italian coffee culture** to people outside Italy: what Italian coffee words really mean, how Italian bars work, and the habits and regional traditions behind the cup. This is the main topic, and most posts belong to it. Home coffee (the **moka pot** and **home espresso**) stays as a secondary topic, for practical posts and for tips that fit a cultural post. One idea per post, told as a **short animated story**.
 - **Promise:** understand Italian coffee the way Italians live it, without the snobbery and without the clichés: what the words mean, why Italians do what they do, and what to expect at an Italian bar.
 - **What it is NOT:** product reviews, sponsorships, news, health advice, or a "you're doing it wrong" page.
 
@@ -24,7 +24,7 @@ Every post is written for two readers at once.
 
 The text stays in US English: it is written for the first reader. When the sheet's notes describe the two readers (*Chi non è italiano pensa*, *Cosa impara*, *Perché un italiano lo condivide*), use them as the brief.
 
-Both read on their phone, quickly: every slide must make sense in 3 seconds.
+Both watch on their phone, often without sound: every scene must make sense in 3 seconds, from the picture and the caption alone.
 
 ## 3. Voice
 
@@ -35,16 +35,16 @@ Write in **US English**, second person ("you"). Short sentences, one idea per se
 | **Insider, not gatekeeper** | "In Italy, a cappuccino is a morning thing. After lunch, people switch to espresso." | "Real Italians would never…" |
 | **Precise** | Concrete numbers and ranges: "25 to 30 seconds" | "A little while" |
 | **Curious** | Explain the *why* behind every habit or tip | Lists of rules with no reason |
-| **Light** | Dry, gentle humor, at most one joke per carousel | Mocking how other countries drink coffee |
+| **Light** | Dry, gentle humor, at most one joke per story | Mocking how other countries drink coffee |
 | **Honest** | "It depends on the coffee: taste and adjust." | Absolute promises ("the perfect espresso in 3 steps") |
 
-**Italian words:** keep them in Italian (*moka*, *caffè*, *ristretto*, *macchiato*, *al banco*) and explain each one in plain English the first time it appears in a carousel. Use the correct accents (caffè, not caffe).
+**Italian words:** keep them in Italian (*moka*, *caffè*, *ristretto*, *macchiato*, *al banco*) and explain each one in plain English the first time it appears in a story. Use the correct accents (caffè, not caffe).
 
 **Clichés to avoid:** "Mamma mia", chef's-kiss jokes, mustaches, "like nonna used to make", and any stereotype about Italians.
 
 **Banned words and phrases:** "the secret nobody tells you", "you won't believe", "game-changer", "hack", "ultimate", "mind-blowing", "Here's", "Discover", empty superlatives.
 
-**Emoji:** avoid them. Never on slides; in the caption only in exceptional cases, 1–2 at most, and only if they really add something.
+**Emoji:** avoid them. Never in the video; in the caption only in exceptional cases, 1–2 at most, and only if they really add something.
 
 ## 4. Fact rules (the most important section)
 
@@ -60,31 +60,18 @@ The system publishes without human review, so:
 8. Ideas in the sheet are written **in Italian**. Treat the idea and its notes as the brief: translate the meaning, never translate word for word. Notes and sources in the sheet take priority over Claude's general knowledge.
 9. If an idea cannot be covered while following these rules, **don't publish it**: mark it as skipped with the reason.
 
-## 5. Carousel structure
+## 5. Structure of a post: an animated story
 
-- **Length:** 5 to 10 slides, chosen to fit the idea.
-  - simple idea (one concept, one myth, one word) → 5–6 slides
-  - how-to or comparison → 7–8 slides
-  - rich topic → up to 10, never more
-- **Slide 1 — Cover:** promises something specific. Title **8 words max**. It must make people want to swipe.
-- **Middle slides:** **one idea per slide**. Use **at least 2 different slide types** (see below) to keep the rhythm.
-- **The slides build up to an answer:** the cover opens a curiosity, each middle slide adds one real piece of the explanation, the **second-to-last slide gives the full answer**, the last one closes. The reel uses the same slides in the same order (section 9, "Structure of a reel").
-- **Last slide — Closing:** the title sums up the idea; the body ends on an **open thought** in the direction of section 9 (a reflective line or a light provocation that makes people recognize themselves). **No call to action**: no "save", "share", "follow", "comment", "tag", and no `cta` field.
+Every post is **one video of 40 to 66 seconds**, no carousel. A person in a place has a small misunderstanding with an Italian habit, tries, gets it wrong, sees what was really going on, and comes back changed. The knowledge is what solves the story: it is never listed. The full rules, from the idea to the animation, are in `variant-c/STORY.md`.
 
-### Slide types and text limits
+- **Hook** (first beat): a person in a situation that doesn't add up. 16 words at most.
+- **Problem and attempts:** each beat follows from the one before with "but" or "so", never "and then". One misunderstanding, one place.
+- **Answer** (second-to-last beat): solves the hook, clearly.
+- **Ending** (last beat): the person, changed, in one image and an **open thought**. **No call to action** (section 9).
 
-| Type | When to use it | Limits |
-|---|---|---|
-| `cover` | always first | kicker ≤ 4 words, title ≤ 8 words, subtitle ≤ 14 words |
-| `text` | explaining a concept | title ≤ 7 words, body ≤ 45 words, highlight (optional) ≤ 12 words |
-| `number` | one key figure to remember | number ≤ 6 characters (e.g. "1:2", "200°", "25 s"), caption ≤ 25 words |
-| `steps` | procedures, "how to" | title ≤ 7 words, 3 to 5 steps, each ≤ 14 words |
-| `compare` | A vs B | title ≤ 6 words, 2 columns, 2–4 points per column, each ≤ 8 words |
-| `myth` | checking a common belief | myth ≤ 14 words, verdict `true` or `false`, truth ≤ 35 words |
-| `tip` | the practical trick (max 1 per carousel) | body ≤ 30 words |
-| `closing` | always last | title ≤ 8 words, body ≤ 20 words (the open thought), **no cta** |
+People, names and small events of the story are fiction. Everything it says or shows about Italy, coffee, history and numbers is a fact: section 4 applies to every word and every drawing.
 
-If the text doesn't fit, **shorten the text**, never shrink the type.
+The characters are always the same: **Sam**, the visitor, who is the viewer ("you"); **Ada**, the barista; **Giulia**, the Italian friend; **Marco** and **Nino**, regulars. Nobody is stupid, nobody is scolded.
 
 ## 6. Series
 
@@ -93,10 +80,10 @@ Every idea belongs to one of these series. The sheet's *Rubrica* column is in It
 | Series | Sheet value (Italian) | What it is |
 |---|---|---|
 | **How-to** | Guida pratica | how to do something (e.g. "Fill a moka pot the right way") |
-| **Myth or fact** | Mito o verità | a common belief, checked: state the belief, say right away whether it's true or false, then build up to what is true instead and why (second-to-last slide) |
+| **Myth or fact** | Mito o verità | a common belief, checked: Sam believes it, acts on it, and finds out what is true instead and why |
 | **Side by side** | Confronto | two things compared (e.g. "Arabica vs robusta"). Turn the data into how it feels in the cup, like a personal experience: "Arabica gives your coffee that slightly tangy note", "Robusta brings the crema everyone loves on an espresso" |
 | **Inside the cup** | Dentro la tazza | the physics or chemistry behind it, made simple |
-| **One word** | Una parola | one Italian coffee word, explained in a short carousel |
+| **One word** | Una parola | one Italian coffee word, explained by what happens when someone misunderstands it |
 | **Common mistake** | Errore comune | what people often get wrong, and how to fix it |
 | **At the bar** | Al bar | how coffee works in an Italian bar: ordering, habits, etiquette |
 
@@ -106,10 +93,10 @@ Avoid publishing the same series twice in a row when the sheet offers alternativ
 
 Fixed structure:
 
-1. **First line:** a hook that is different from the cover title (≤ 125 characters, because that's what shows before "more").
-2. **Body:** 2–4 short sentences that **add** something to the slides (context, an example, a bit of culture), without repeating them.
+1. **First line:** a hook that is different from the spoken hook of the video (≤ 125 characters, because that's what shows before "more").
+2. **Body:** 2–4 short sentences that **add** something to the story (context, an example, a bit of culture), without retelling it.
 3. **Ending line:** an open thought in the direction of section 9, tied to the topic, that makes people want to comment, share, save or follow **without being asked**. No closing question asking for comments, no "save this", "share with…", "follow for more", "tag a friend", no two-choice questions.
-4. A blank line, then **Sources:** the source of every figure or fact used in the slides and caption, as "Name of the source (website.com)" separated by semicolons. Links aren't clickable in Instagram captions, so the site name is enough.
+4. A blank line, then **Sources:** the source of every fact used in the video and caption, as "Name of the source (website.com)" separated by semicolons. Links aren't clickable in Instagram captions, so the site name is enough.
 5. A blank line, then **3–5 hashtags**: 2 general ones from the base list + 1–3 specific ones.
 
 Total length: about 900 characters max.
@@ -118,21 +105,21 @@ Total length: about 900 characters max.
 
 ## 8. Final check before publishing
 
-- [ ] The cover promises something specific and the carousel delivers it
+- [ ] It is a story: someone, somewhere, a misunderstanding, a turn, a change. Not a list of facts with characters on top
+- [ ] The hook is clear in 3 seconds without sound, and the second-to-last beat answers it
 - [ ] A reader outside Italy learns something new, and an Italian would recognize it as true and want to share it (section 2)
-- [ ] One idea per slide, no cut-off or tiny text
+- [ ] Every line has its picture; nothing cut off, overlapping or floating
 - [ ] No invented facts, no health claims, no brands, no stereotypes
-- [ ] Every figure or fact has its source in the caption's "Sources" line
-- [ ] Every Italian word is explained the first time it appears
-- [ ] Temperatures in °F with °C in parentheses
-- [ ] At least 2 different slide types between cover and closing
+- [ ] Every fact has its source in the caption's "Sources" line
+- [ ] Every Italian word is explained, by the picture or by the words, the first time it appears
+- [ ] Temperatures in °F with °C in parentheses (spoken: degrees Fahrenheit)
 - [ ] Caption with hook, body, open ending line (no direct call to action), sources and 3–5 hashtags
-- [ ] Closing slide: recap and open thought, no `cta`, no request (section 9)
+- [ ] The last beat is an open thought, no request (section 9)
 - [ ] US spelling, none of the banned words
 
 ## 9. Reels: target, hooks and endings
 
-This section applies to **every new reel**: the animated reel of each post (`variant-b/REEL-B.md`) and the caption of the clip reels (`REELS.md`). Its **ending rules** ("Ending (no direct call to action)") apply to the **carousels and their captions** too (sections 5 and 7): the closing slide and the caption end on an open thought, never on a request. If a skill's advice (for example `viral-reel-generator`, `ig-carousel-planner` or `ig-caption-writer`) contradicts this section, this section wins.
+This section applies to **every new reel**: the animated story of each post (`variant-c/STORY.md`), its caption, and the caption of the clip reels (`REELS.md`). If a skill's advice (for example `viral-reel-generator` or `ig-caption-writer`) contradicts this section, this section wins.
 
 ### Target and goal
 
@@ -142,7 +129,7 @@ This section applies to **every new reel**: the animated reel of each post (`var
 
 ### The five mechanisms (every reel uses exactly one)
 
-| Mechanism (`plan.mechanism`) | Why it works with the target | How it looks |
+| Mechanism (`mechanism`) | Why it works with the target | How it looks |
 |---|---|---|
 | `unwritten rules` | the viewer asks "did I break this rule without knowing?": a small identity test tied to their trip | a habit told from the inside, light provocation, never angry |
 | `personal memory` | they recognize a scene, remember a trip or imagine living it | the bar below home, not monuments; "just landed", the morning stop at the counter |
@@ -152,7 +139,7 @@ This section applies to **every new reel**: the animated reel of each post (`var
 
 ### Hook (first 3 seconds)
 
-Light provocation about something Italian, never one that makes the viewer angry. It opens **one** of these tensions (`plan.tension`):
+Light provocation about something Italian, never one that makes the viewer angry. It opens **one** of these tensions (`tension`):
 - `rule broken without knowing`
 - `travel memory` (a memory of a trip, brought back)
 - `tourist vs local`
@@ -181,12 +168,12 @@ The ending leaves an **open thought** that makes people want to comment because 
 
 ### Structure of a reel: hook, build-up, resolution, open ending
 
-The hook and the ending above decide **the first and the last scene only**. Everything between them is a **clear explanation**. Being vague, teasing or poetic in the middle is a mistake: whoever is still watching is already curious, and now wants to understand.
+The hook and the ending above decide **the first and the last scene only**. Everything between them is the story, told **clearly**: what happened, and because of what. Being vague, teasing or poetic in the middle is a mistake: whoever is still watching is already curious, and now wants to understand.
 
 | Part | Scene | What it does |
 |---|---|---|
 | **Hook** | first | opens one curiosity, as described above |
-| **Build-up** | from the second to the third-to-last | each scene explains **one real piece** the viewer needs to reach the answer, and follows from the scene before |
+| **Build-up** | from the second to the third-to-last | in each scene something happens that gives **one real piece** of the answer, and follows from the scene before |
 | **Resolution** | second-to-last | **the answer to the hook**, complete and explicit, put together from the pieces of the build-up |
 | **Ending** | last | the open thought, never a request |
 
@@ -196,10 +183,10 @@ The hook and the ending above decide **the first and the last scene only**. Ever
 - **Make the links audible:** "the first clue", "because", "so", "that's why", "then". The viewer should always know why this scene comes after the last one.
 - **The resolution pays off the hook in its own words** and explains why. A viewer who hears only the hook and the resolution gets the answer; one who hears everything understands how it was reached.
 - **With a myth or a belief**, the hook can already say it's false: what is held back is what is true instead, and why.
-- **45 to 60 seconds**, on-screen text readable without audio, and in step with the voice.
-- **Italian details** (the counter, the cup, the moka, a gesture) belong where they help the explanation, never as decoration. No new facts: they come from the post.
+- **40 to 66 seconds**, on-screen text readable without audio, and in step with the voice.
+- **Italian details** (the counter, the cup, the moka, a gesture) belong where they help the explanation, never as decoration. No fact without a source.
 - **Tone:** warm, competent, curious. Never arrogant, never "you're wrong, Italians do it right". The rules of sections 3 and 4 still apply: habits are habits, not laws ("many Italians", "usually", "at most bars"), no "Real Italians would never…", no "like a true Italian", no clichés.
 
 ### What the routine reports
 
-Every reel states in its final summary: the **mechanism**, the **tension** and the **type** of the hook, the **curiosity** it opens and the **resolution** that answers it, and **why** the hook and the ending should make the 25-44 target react without a direct call to action (the same text as `plan` in `reel.json`).
+Every story states in its final summary: the **mechanism**, the **tension** of the hook, the **curiosity** it opens and the **resolution** that answers it, and **why** the hook and the ending should make the 25-44 target react without a direct call to action (the same text as in `story.json`).
