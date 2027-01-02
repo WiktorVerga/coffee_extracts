@@ -7,7 +7,7 @@ python3 -m playwright install --with-deps chromium || echo "Chromium download fa
 
 # --- Animated reels (HyperFrames) ---------------------------------------
 # Voice (Kokoro, voice af_heart), numpy for the audio mix, ffmpeg, HyperFrames CLI
-pip install --break-system-packages numpy kokoro-onnx soundfile || pip install numpy kokoro-onnx soundfile || echo "Voice packages failed: reels will be skipped."
+pip install --break-system-packages numpy pillow kokoro-onnx soundfile || pip install numpy pillow kokoro-onnx soundfile || echo "Voice packages failed: reels will be skipped."
 command -v ffmpeg >/dev/null 2>&1 || (apt-get update -y && apt-get install -y ffmpeg) || echo "ffmpeg missing: reels will be skipped."
 npm install -g hyperframes@0.8.137 || echo "HyperFrames install failed: the routine will try npx."
 # Download the voice model now, so the runs don't have to

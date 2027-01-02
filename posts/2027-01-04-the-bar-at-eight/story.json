@@ -1,0 +1,30 @@
+{
+ "id": "45",
+ "idea": "Il bar in Italia non è un pub: è dove gli italiani fanno colazione",
+ "series": "One word",
+ "cover_second": 1,
+ "title": "The bar, at eight",
+ "human_truth": "You can know every word of an invitation and still show up in the wrong place.",
+ "hero": "Sam, a visitor with a new Italian friend (the viewer)",
+ "guide": "Giulia, the friend, and Ada, the barista",
+ "place": "one bar, from eight in the morning to eight in the evening",
+ "arc": { "setup": "Giulia: the bar, at eight", "problem": "Sam shows up in the evening, Giulia had waited in the morning", "turning_point": "Sam spends a whole day at the counter and sees what it serves, hour by hour", "payoff": "Next time, Sam is there at eight in the morning" },
+ "emotion": "from embarrassment to being one of the regulars",
+ "curiosity": "how can you be twelve hours late for a bar?",
+ "resolution": "in Italy a bar is often where the day starts, not where it ends",
+ "mechanism": "unwritten rules",
+ "tension": "tourist vs local",
+ "why": "travelers recognize the misunderstanding, Italians recognize their own morning; the last line makes the viewer feel in on it",
+ "sources": ["The Local Italy (thelocal.it)", "Five Colleges LangMedia (langmedia.fivecolleges.edu)", "Food52 (food52.com)"],
+ "beats": [
+  { "id": "hook", "lines": [ { "say": "Your Italian friend said: the bar, at eight." }, { "say": "You showed up twelve hours late.", "show": "You showed up *twelve hours late.*" } ] },
+  { "id": "evening", "lines": [ { "say": "It was eight in the evening, and you were dressed for a night out.", "show": "It was eight *in the evening,* and you were dressed for a night out." }, { "say": "The barista was drying the last cups." } ] },
+  { "id": "waiting", "lines": [ { "say": "Your friend had been there at eight in the morning.", "show": "Your friend had been there at eight *in the morning.*" }, { "say": "Two coffees on the counter, one getting cold." } ] },
+  { "id": "alarm", "lines": [ { "say": "So the next day, you set an alarm." } ] },
+  { "id": "morning", "lines": [ { "say": "The bar was full, and there wasn't a beer in sight." }, { "say": "Cappuccino, a kor-net-toh, a few words, and off to work.", "show": "Cappuccino, a *cornetto,* a few words, and off to work." } ] },
+  { "id": "noon", "lines": [ { "say": "You stayed, to see when the night would begin." }, { "say": "At lunch, the same counter served sandwiches." } ] },
+  { "id": "aperitivo", "lines": [ { "say": "Only toward evening did the wine glasses come out." }, { "say": "Ah-peh-ree-tee-voh, a drink before dinner.", "show": "*Aperitivo,* a drink before dinner." } ] },
+  { "id": "answer", "lines": [ { "say": "So you never got the hour wrong. You got the bar wrong." }, { "say": "Back home, a bar is where the day ends." }, { "say": "In Italy, it's often where the day starts.", "show": "In Italy, it's often *where the day starts.*" } ] },
+  { "id": "end", "lines": [ { "say": "Now, when Joolia says the bar, at eight, you don't ask which eight.", "show": "Now, when Giulia says the bar, at eight, you don't ask which eight." } ] }
+ ]
+}
