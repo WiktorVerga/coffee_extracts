@@ -1,0 +1,143 @@
+{
+ "title": "The same espresso cost more on Tuesday",
+ "framework": "BEATS (storytelling-and-narrative, MIT-0) + cause and effect",
+ "human_truth": "You feel cheated by a small bill, then find out it was never about you.",
+ "hero": "Sam, a visitor on a first week in Italy (the viewer)",
+ "guide": "Ada, the barista",
+ "arc": {
+  "setup": "Monday: cheap espresso at the counter",
+  "problem": "Tuesday: same coffee, higher bill",
+  "turning_point": "Ada points at the price list: two prices, and an old reason",
+  "payoff": "Wednesday: Sam knows, and sits down anyway"
+ },
+ "emotion": "from suspicion to belonging",
+ "beats": [
+  {
+   "id": "hook",
+   "lines": [
+    {
+     "say": "In Italy, the same espresso cost you more on Tuesday than on Monday."
+    }
+   ]
+  },
+  {
+   "id": "monday",
+   "lines": [
+    {
+     "say": "On Monday, you drank it standing at the counter.",
+     "show": "On Monday, you drank it *standing at the counter.*"
+    },
+    {
+     "say": "Two minutes, a few coins, and off you went."
+    }
+   ]
+  },
+  {
+   "id": "tuesday",
+   "lines": [
+    {
+     "say": "On Tuesday your feet hurt, so you sat down outside.",
+     "show": "On Tuesday your feet hurt, so you *sat down* outside."
+    },
+    {
+     "say": "Same bar, same barista, same cup."
+    }
+   ]
+  },
+  {
+   "id": "bill",
+   "lines": [
+    {
+     "say": "Then the bill came, and it was higher.",
+     "show": "Then the bill came, and it was *higher.*"
+    },
+    {
+     "say": "You thought, they saw a tourist coming.",
+     "show": "You thought: they saw a tourist coming."
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "lines": [
+    {
+     "say": "So you went in and asked."
+    },
+    {
+     "say": "The barista just pointed at the wall."
+    },
+    {
+     "say": "Two prices."
+    },
+    {
+     "say": "Al bahn-koh, at the counter.",
+     "show": "*Al banco,* at the counter."
+    },
+    {
+     "say": "Al tah-voh-loh, at the table.",
+     "show": "*Al tavolo,* at the table."
+    }
+   ]
+  },
+  {
+   "id": "past",
+   "lines": [
+    {
+     "say": "It's an old story."
+    },
+    {
+     "say": "From nineteen eleven, Italian towns could cap the price of a coffee.",
+     "show": "From 1911, Italian towns could *cap the price* of a coffee."
+    },
+    {
+     "say": "But only a coffee without service, the one you drink standing up.",
+     "show": "But only a coffee *without service,* the one you drink standing up."
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "lines": [
+    {
+     "say": "So at the table, the price could climb."
+    },
+    {
+     "say": "The caps faded by the nineteen nineties, but the two prices stayed.",
+     "show": "The caps faded by the 1990s, but the two prices *stayed.*"
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "lines": [
+    {
+     "say": "So nobody tricked you."
+    },
+    {
+     "say": "You paid the same for the coffee, and a little more for the person who carried it to you.",
+     "show": "You paid the same for the coffee, and a little more for *the person who carried it* to you."
+    }
+   ]
+  },
+  {
+   "id": "wednesday",
+   "lines": [
+    {
+     "say": "On Wednesday, you read the list first."
+    },
+    {
+     "say": "And you sat down anyway."
+    }
+   ]
+  }
+ ],
+ "place": "a bar, its counter and its tables outside",
+ "curiosity": "why did the same coffee cost more the next day?",
+ "resolution": "there are two prices: at the counter you pay the coffee, at the table also the service",
+ "mechanism": "unwritten rules",
+ "tension": "rule broken without knowing",
+ "why": "anyone who has sat down in an Italian square has wondered about that bill",
+ "sources": [
+  "see posts/2027-01-01-counter-vs-table-price/caption.txt"
+ ]
+}

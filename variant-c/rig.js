@@ -108,7 +108,7 @@
       const hF = this.handAt("hF", t, (h) => h[0] === "s" ? hang(swF) : res(h)), hB = this.handAt("hB", t, (h) => h[0] === "s" ? hang(swB) : res(h));
       const [eF, HF] = ik(S0, hF, ARM[0], ARM[1], 1), [eB, HB] = ik(add(S0, [-6, 2]), hB, ARM[0], ARM[1], 1);
       const hp = (k) => add(P, rot([k, 6], pel)), aF = ank(fF), aB = ank(fB), [kF, AF] = ik(hp(5), aF, LEG[0], LEG[1], -1), [kB, AB] = ik(hp(-5), aB, LEG[0], LEG[1], -1);
-      return Object.assign(o, { P, W, T, N, S0, pel, sp, ch, hd, eF, HF, eB, HB, kF, AF, kB, AB, aFa: fF[2], aBa: fB[2], hipF: hp(5), hipB: hp(-5), wF: this.ch("wF", t), wB: this.ch("wB", t), tilt: this.ch("tilt", t) });
+      return Object.assign(o, { miss: Math.max(Math.hypot(hF[0] - HF[0], hF[1] - HF[1]), Math.hypot(hB[0] - HB[0], hB[1] - HB[1])), P, W, T, N, S0, pel, sp, ch, hd, eF, HF, eB, HB, kF, AF, kB, AB, aFa: fF[2], aBa: fB[2], hipF: hp(5), hipB: hp(-5), wF: this.ch("wF", t), wB: this.ch("wB", t), tilt: this.ch("tilt", t) });
     }
     draw(t) {
       const E = (n) => this.el[n] || (this.el[n] = document.getElementById(`${this.id}_${n}`)), D = (n, d) => E(n).setAttribute("d", d), M = (n, p, a = 0) => E(n).setAttribute("transform", `translate(${f(p[0])} ${f(p[1])}) rotate(${f(a)})`);
@@ -135,6 +135,8 @@
   const HAIR = {
     bob: (c) => [`<path d="M-50,-22 Q-100,20 -84,80 Q-62,102 -32,82 Q-14,40 2,-34Z" fill="${c}" ${L}/>`, `<path d="M-62,6 Q-96,-94 6,-98 Q78,-96 71,-32 Q36,-58 4,-46 Q-2,-8 -8,26 Q-36,34 -62,6Z" fill="${c}" ${L}/>`],
     short: (c) => ["", `<path d="M-64,26 Q-94,-94 6,-98 Q74,-96 69,-40 Q34,-58 -2,-46 Q-14,-20 -20,8 Q-38,36 -64,26Z" fill="${c}" ${L}/>`],
+    long: (c) => [`<path d="M-48,-30 Q-112,20 -98,150 Q-66,176 -30,150 Q-26,60 2,-34Z" fill="${c}" ${L}/>`, `<path d="M-62,20 Q-98,-94 6,-99 Q78,-96 70,-36 Q44,-54 20,-58 Q6,-20 -16,30 Q-40,44 -62,20Z" fill="${c}" ${L}/>`],
+    curly: (c) => ["", `<path d="M-62,24 Q-92,6 -80,-22 Q-100,-52 -72,-70 Q-66,-104 -32,-100 Q-6,-124 20,-104 Q54,-112 62,-82 Q84,-66 70,-38 Q50,-36 44,-54 Q24,-40 8,-54 Q-4,-36 -12,-30 Q-10,-2 -24,10 Q-32,36 -62,24Z" fill="${c}" ${L}/>`],
     bun: (c) => [`<circle cx="-64" cy="-82" r="37" fill="${c}" ${L}/>`, `<path d="M-60,34 Q-96,-92 6,-97 Q76,-94 69,-38 Q24,-62 -8,-42 Q-20,0 -30,34 Q-46,42 -60,34Z" fill="${c}" ${L}/>`],
   };
   const hand = (id, n, sk) => `<g id="${id}_${n}"><g id="${id}_${n}o"><path d="M-10,-17 Q12,-22 30,-15 Q46,-10 44,0 Q44,12 26,16 Q6,20 -10,16 Q-18,0 -10,-17Z" fill="${sk}" ${L}/><path d="M6,-15 Q16,-32 26,-26 Q30,-18 20,-8" fill="${sk}" ${L}/></g>
@@ -152,7 +154,7 @@
       ${P("aF", k.shirtD)}<g id="${id}_pF">${k.prop || ""}</g>${hand(id, "hF", k.skin)}</g></g>`;
   }
   const on = []; // [id, from, to] : draw only while on stage
-  window.RIG = { make, actor: (id) => actors[id], actors, BASE, stage(id, a, b) { on.push([id, a, b]); },
+  window.RIG = { make, Actor, actor: (id) => actors[id], actors, BASE, stages: on, stage(id, a, b) { on.push([id, a, b]); },
     /* one linear tween drives every body: the setter runs on any seek */
     attach(tl, total) { Object.values(actors).forEach(a => a.done()); const draw = (t) => on.forEach(([id, a, b]) => { if (t >= a - .05 && t <= b + .05) actors[id].draw(t); }); let cur = -1; const o = { get t() { return cur; }, set t(v) { cur = v; draw(v); } }; draw(0); on.forEach(([id, a]) => { if (a > 0) actors[id].draw(a); }); tl.fromTo(o, { t: 0 }, { t: total, duration: total, ease: "none", immediateRender: false }, 0); } };
 })();
